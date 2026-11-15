@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Registre Mali – démo (données fictives)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f0;--surface:#fff;--ink:#1d2320;--muted:#5c665f;--line:#d9dccf;--green:#17744a;--gold:#e0a919;--red:#c0222f;--ok:#17744a;--bad:#c0222f;--warn:#9a6b00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--surface:#1b231f;--ink:#eef1ea;--muted:#a3ada5;--line:#33403a;--green:#3fb37c;--gold:#f0bd3a;--red:#ef5b66;--ok:#3fb37c;--bad:#ef5b66;--warn:#f0bd3a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121815;--surface:#1b231f;--ink:#eef1ea;--muted:#a3ada5;--line:#33403a;--green:#3fb37c;--gold:#f0bd3a;--red:#ef5b66;--ok:#3fb37c;--bad:#ef5b66;--warn:#f0bd3a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Public Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.15;margin:0}
+.stripe{height:6px;background:linear-gradient(90deg,var(--green) 33.3%,var(--gold) 33.3% 66.6%,var(--red) 66.6%)}
+header{padding:18px 20px 8px;max-width:1000px;margin:auto}
+header h1{font-size:28px;font-weight:800}
+header p{margin:4px 0 0;color:var(--muted);max-width:60ch}
+nav{max-width:1000px;margin:auto;padding:8px 20px;display:flex;gap:6px;overflow-x:auto}
+nav button{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:8px;font:inherit;font-weight:500;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:1000px;margin:auto;padding:12px 20px 48px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+.panel h2{font-size:20px;margin-bottom:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 160px}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:3px}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font:inherit}
+.btn{background:var(--green);color:#fff;border:0;padding:10px 16px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;margin-top:12px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:6px 10px;margin:0;font-size:14px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:14px}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid currentColor}
+.Valide,.Approuvée{color:var(--ok)}.Suspendu,.Expiré,.Refusée,.Révoquée{color:var(--bad)}.En-attente{color:var(--warn)}
+.card{display:grid;grid-template-columns:1fr auto;gap:14px;border:2px solid var(--green);border-radius:12px;padding:14px;background:var(--bg);max-width:560px}
+.card h3{font-size:18px}.card small{color:var(--muted)}
+.bars{background:#fff;padding:6px 8px;border-radius:6px;align-self:end}
+.bars svg{display:block;height:46px;width:150px}
+.bars div{color:#000;font-size:11px;text-align:center;letter-spacing:.06em}
+.msg{padding:10px 12px;border-radius:8px;margin-top:12px;border:1px solid currentColor}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat b{font-family:"Bricolage Grotesque",sans-serif;font-size:28px;display:block}
+.stat span{color:var(--muted);font-size:14px}
+.note{color:var(--muted);font-size:14px}
+:root{--hdr:#0f4d33;--shadow:0 1px 2px rgba(15,40,28,.06),0 6px 18px rgba(15,40,28,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hdr:#0a2c1e}}
+:root[data-theme="dark"]{--hdr:#0a2c1e}
+header{max-width:none;background:var(--hdr);color:#fff;padding:26px max(20px,calc((100% - 960px)/2)) 22px}
+header h1{font-size:30px;letter-spacing:-.01em}
+header p{color:#cfe3d7;font-size:15px}
+nav{padding:16px 20px 6px}
+nav button{border-radius:99px;padding:8px 16px;transition:border-color .15s}
+nav button:hover{border-color:var(--green)}
+.panel{border-radius:14px;box-shadow:var(--shadow);padding:22px}
+.panel h2{font-size:21px;margin-bottom:12px}
+input,select{padding:10px 12px;border-radius:9px}
+input:focus,select:focus{border-color:var(--green)}
+.btn{border-radius:9px;padding:11px 18px;transition:filter .15s}
+.btn:hover{filter:brightness(1.12)}
+.stat{border-left:5px solid var(--green);box-shadow:var(--shadow)}
+.stat:nth-child(2){border-left-color:var(--gold)}
+.stat:nth-child(3){border-left-color:var(--red)}
+.stat:nth-child(4){border-left-color:var(--muted)}
+th{border-bottom:2px solid var(--line)}
+tbody tr:hover{background:color-mix(in srgb,var(--green) 8%,transparent)}
+.doc{max-width:600px;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);margin:6px 0}
+.doc-top{display:flex;align-items:center;gap:10px;padding:11px 14px;color:#fff;background:var(--hdr)}
+.doc.cni .doc-top{background:#6b4f06}
+.doc-top b{display:block;font-size:15px}
+.doc-top small{opacity:.85;font-size:12px}
+.flag{width:30px;height:20px;border-radius:3px;flex:none;background:linear-gradient(90deg,#17a05d 33.3%,#f0bd3a 33.3% 66.6%,#d6303c 66.6%)}
+.doc-kind{margin-left:auto;font-weight:600;font-size:14px;text-align:right}
+.doc-body{display:grid;grid-template-columns:84px 1fr;gap:16px;padding:16px;background:repeating-radial-gradient(circle at 100% 0,transparent 0 10px,color-mix(in srgb,var(--green) 6%,transparent) 10px 11px)}
+.avatar{width:84px;height:100px;border-radius:10px;background:color-mix(in srgb,var(--green) 14%,var(--surface));color:var(--green);display:grid;place-items:center;font:800 28px "Bricolage Grotesque",sans-serif;border:1px solid var(--line)}
+.doc dl{margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px}
+.doc dt{font-size:12px;color:var(--muted)}
+.doc dd{margin:0;font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.doc-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:12px 16px 14px;border-top:1px dashed var(--line)}
+.flipbox{max-width:600px;margin:6px 0;perspective:1400px}
+.flipbox .doc{margin:0;max-width:none}
+.flipper{display:grid;transform-style:preserve-3d}
+.flipper .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flipper .back{transform:rotateY(180deg)}
+.flipper.turned{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:no-preference){.flipper{transition:transform .55s}}
+.flipbox>.btn{margin-top:8px}
+img.avatar{display:block;object-fit:cover}
+.strip{height:34px;background:var(--hdr)}
+.doc.cni .strip{background:#6b4f06}
+.doc-back{padding:16px;display:grid;gap:14px}
+.sign{height:46px;border:1px dashed var(--muted);border-radius:8px;display:flex;align-items:flex-end;padding:4px 10px;font-size:12px;color:var(--muted)}
+.photo{margin-top:14px}
+.ph-prev{width:96px;height:128px;border:1px dashed var(--line);border-radius:10px;overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:12px;text-align:center;margin:6px 0}
+.ph-prev img{width:100%;height:100%;object-fit:cover}
+.ph-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ph-actions .btn{margin:0;color:var(--ink)}
+.ph-actions .btn:not(.alt){color:#fff}
+.ph-cam{margin-top:10px}
+.ph-cam video{display:block;width:100%;max-width:320px;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:#000;margin:8px 0}
+.ph-cam select{max-width:320px;margin-bottom:6px}
+.lnk{background:none;border:0;padding:0;color:var(--green);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;text-align:left}
+nav{align-items:center}
+.who{margin-left:auto;display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:14px;color:var(--muted)}
+.Désactivé{color:var(--bad)}
+@media (max-width:520px){.doc-body{grid-template-columns:64px 1fr}.avatar{width:64px;height:78px;font-size:22px}.doc dl{grid-template-columns:1fr}.doc-foot{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:no-preference){.msg{animation:in .25s ease-out}@keyframes in{from{opacity:0}to{opacity:1}}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<header>
+<h1>Registre national du Mali – démo</h1>
+<p>Un seul registre relie le citoyen, son permis à code-barres et ses véhicules. Le NINA existe déjà pour chaque personne : il n’est jamais créé ici. <b>Démo : n’entrez que des données fictives</b>, elles restent uniquement dans votre navigateur et ne sont partagées avec personne.</p>
+</header>
+<nav id="tabs" role="tablist"></nav>
+<main id="view"></main>
+<datalist id="villes"><option value="Bamako"><option value="Kayes"><option value="Koulikoro"><option value="Sikasso"><option value="Ségou"><option value="Mopti"><option value="Tombouctou"><option value="Gao"><option value="Kidal"><option value="Ménaka"><option value="Taoudénit"></datalist>
+
+<script>
+/* ---------- Données ---------- */
+var KEY="ml-permis-proto-v3";
+var ME=null,DOS=null,EDP=null,EDC=null,FAILS=0,LOCK=0,IDLE;
+var ROLES={agent:0,super:1,admin:2},ROLE_FR={agent:"Agent",super:"Super agent",admin:"Administrateur"},NEED={journal:"super",agents:"admin"},HID={dossier:1};
+function can(min){return !!ME&&ROLES[ME.role]>=ROLES[min]}
+function seed(){return{
+ citizens:[
+  {id:"ML4081726350",nom:"Traoré",prenom:"Awa",naissance:"1990-04-12",ville:"Bamako"},
+  {id:"ML7305519284",nom:"Diallo",prenom:"Moussa",naissance:"1985-11-03",ville:"Ségou"},
+  {id:"ML2917640835",nom:"Keïta",prenom:"Fatoumata",naissance:"1998-07-21",ville:"Sikasso"}],
+ licenses:[
+  {no:"BKO-26-7K3Q9M",citizen:"ML4081726350",cats:"B",delivre:"2026-01-15",expire:"2036-01-15",statut:"Valide"},
+  {no:"SEG-26-4H8W2R",citizen:"ML7305519284",cats:"B, C",delivre:"2026-02-02",expire:"2031-02-02",statut:"Suspendu"},
+  {no:"SIK-26-9T5X6D",citizen:"ML2917640835",cats:"A",delivre:"2026-03-10",expire:"2036-03-10",statut:"Valide"}],
+ vehicles:[
+  {plaque:"AB-1234-BKO",type:"Voiture",marque:"Toyota Corolla",couleur:"Gris",permis:"BKO-26-7K3Q9M",statut:"Valide"},
+  {plaque:"CD-5678-SEG",type:"Camion",marque:"Isuzu NPR",couleur:"Blanc",permis:"SEG-26-4H8W2R",statut:"Valide"},
+  {plaque:"EF-9012-SIK",type:"Moto",marque:"Yamaha YBR",couleur:"Rouge",permis:"SIK-26-9T5X6D",statut:"Valide"}],
+ requests:[],
+ cards:[{no:"CNI-0001",citizen:"ML4081726350",delivre:"2026-01-10",expire:"2036-01-10",statut:"Valide"},{no:"CNI-0002",citizen:"ML7305519284",delivre:"2026-01-20",expire:"2036-01-20",statut:"Valide"},{no:"CNI-0003",citizen:"ML2917640835",delivre:"2026-02-05",expire:"2036-02-05",statut:"Valide"}],
+ agents:[{user:"admin",nom:"Administrateur TI",role:"admin",pass:hsh("sel-ml|Admin#Mali2026"),actif:true},{user:"super",nom:"Super agent",role:"super",pass:hsh("sel-ml|Super#Mali2026"),actif:true},{user:"agent",nom:"Agent de guichet",role:"agent",pass:hsh("sel-ml|Agent#Mali2026"),actif:true}],
+ log:[]
+}}
+var db;
+try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){db=null}
+if(!db||!db.citizens)db=seed();
+db.cards=db.cards||[];
+db.agents=db.agents||seed().agents;
+if(!db.log.length)log("Registre initialisé avec 3 citoyens de démonstration");
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+/* Empreinte de démonstration (côté navigateur). En production : SHA-256 sur le serveur. */
+function hsh(s){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(16)}
+function log(a){var prev=db.log.length?db.log[0].h:"0";var e={t:new Date().toISOString(),a:a,u:ME?ME.user:"système",r:ME?ME.role:"-"};e.h=hsh(prev+e.t+e.a+e.u);db.log.unshift(e);save()}
+function logOk(){for(var i=db.log.length-1;i>=0;i--){var e=db.log[i],prev=i<db.log.length-1?db.log[i+1].h:"0";if(e.h!==hsh(prev+e.t+e.a+e.u))return false}return true}
+function nameBtn(c){return '<button class="lnk" data-cit="'+esc(c.id)+'">'+esc(c.prenom)+" "+esc(c.nom)+'</button>'}
+function ownerBtn(no){var l=lic(no),c=l&&cit(l.citizen);return c?nameBtn(c)+'<br><small class="note">'+esc(no)+'</small>':esc(no)}
+function permActions(l){var s="";
+ if(l.statut==="Désactivé"){if(can("admin"))s+='<button class="btn alt sm" data-flip="'+esc(l.no)+'">Réactiver</button>'}
+ else{if(can("super"))s+='<button class="btn alt sm" data-flip="'+esc(l.no)+'">'+(l.statut==="Valide"?"Suspendre":"Rétablir")+'</button> ';
+  if(can("admin"))s+='<button class="btn alt sm" data-edp="'+esc(l.no)+'">Modifier</button> <button class="btn alt sm" data-deact="'+esc(l.no)+'">Désactiver</button>'}
+ return s||'<span class="note">Lecture seule</span>'}
+function editPermit(){if(!EDP||!can("admin"))return"";var l=lic(EDP);if(!l)return"";
+ return '<div class="panel"><h2>Modifier le permis '+esc(l.no)+'</h2><div class="row"><div><label for="ec">Catégories</label><select id="ec">'+["A","B","B, C","D"].map(function(o){return '<option'+(o===l.cats?" selected":"")+'>'+o+'</option>'}).join("")+'</select></div><div><label for="ee">Expire le</label><input id="ee" type="date" value="'+esc(l.expire)+'"></div><div><label for="er">Motif (obligatoire)</label><input id="er"></div></div><button class="btn" id="esave">Enregistrer</button> <button class="btn alt" id="ecancel">Annuler</button><div id="eout"></div></div>'}
+function login(){
+ $("tabs").innerHTML="";
+ $("view").innerHTML='<div class="panel" style="max-width:420px"><h2>Connexion</h2><label for="lu">Identifiant</label><input id="lu" autocomplete="username"><label for="lp" style="margin-top:8px">Mot de passe</label><input id="lp" type="password" autocomplete="current-password"><button class="btn" id="lgo">Se connecter</button><div id="lerr"></div><p class="note">Démo : admin / Admin#Mali2026, super / Super#Mali2026, agent / Agent#Mali2026</p></div>';
+ on("lgo",doLogin);$("lp").onkeydown=function(e){if(e.key==="Enter")doLogin()}}
+function doLogin(){
+ if(Date.now()<LOCK){msg("lerr","err","Trop d’essais. Réessayez dans une minute.");return}
+ var u=val("lu").toLowerCase(),a=db.agents.find(function(x){return x.user===u&&x.actif});
+ if(!a||a.pass!==hsh("sel-ml|"+$("lp").value)){FAILS++;if(FAILS>=5){LOCK=Date.now()+60000;FAILS=0}log("Échec de connexion : "+u);msg("lerr","err","Identifiant ou mot de passe incorrect.");return}
+ FAILS=0;ME=a;log("Connexion");bump();show("verifier")}
+function bump(){clearTimeout(IDLE);IDLE=setTimeout(function(){if(ME){log("Déconnexion automatique (inactivité)");ME=null;login()}},600000)}
+["click","keydown"].forEach(function(t){document.addEventListener(t,function(){if(ME)bump()})});
+document.addEventListener("click",function(e){
+ if(e.target.closest("[data-out]")){log("Déconnexion");ME=null;login();return}
+ var t=e.target.closest("[data-cit]");if(t&&ME){DOS=t.dataset.cit;EDC=null;show("dossier")}});
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function cit(id){return db.citizens.find(function(c){return c.id===id})}
+function lic(no){return db.licenses.find(function(l){return l.no===String(no).trim().toUpperCase()})}
+function tag(s){return '<span class="tag '+esc(s).replace(/ /g,"-")+'">'+esc(s)+'</span>'}
+function fd(t){return new Date(t).toLocaleString("fr-CA",{dateStyle:"short",timeStyle:"short"})}
+
+/* ---------- Code-barres (Code 39) ---------- */
+var C39={"0":"nnnwwnwnn","1":"wnnwnnnnw","2":"nnwwnnnnw","3":"wnwwnnnnn","4":"nnnwwnnnw","5":"wnnwwnnnn","6":"nnwwwnnnn","7":"nnnwnnwnw","8":"wnnwnnwnn","9":"nnwwnnwnn","A":"wnnnnwnnw","B":"nnwnnwnnw","C":"wnwnnwnnn","D":"nnnnwwnnw","E":"wnnnwwnnn","F":"nnwnwwnnn","G":"nnnnnwwnw","H":"wnnnnwwnn","I":"nnwnnwwnn","J":"nnnnwwwnn","K":"wnnnnnnww","L":"nnwnnnnww","M":"wnwnnnnwn","N":"nnnnwnnww","O":"wnnnwnnwn","P":"nnwnwnnwn","Q":"nnnnnnwww","R":"wnnnnnwwn","S":"nnwnnnwwn","T":"nnnnwnwwn","U":"wwnnnnnnw","V":"nwwnnnnnw","W":"wwwnnnnnn","X":"nwnnwnnnw","Y":"wwnnwnnnn","Z":"nwwnwnnnn","-":"nwnnnnwnw","*":"nwnnwnwnn"};
+function barcode(text){
+ var s="*"+text.toUpperCase()+"*",x=0,out="",N=1,W=3;
+ for(var i=0;i<s.length;i++){var p=C39[s[i]];if(!p)continue;
+  for(var j=0;j<9;j++){var w=p[j]==="w"?W:N;if(j%2===0)out+='<rect x="'+x+'" y="0" width="'+w+'" height="50" fill="#000"/>';x+=w}
+  x+=N}
+ return '<div class="bars"><svg viewBox="0 0 '+x+' 50" preserveAspectRatio="none" role="img" aria-label="Code-barres '+esc(text)+'">'+out+'</svg><div>'+esc(text)+'</div></div>'}
+
+/* ---------- Gabarits ---------- */
+/* ---------- Photo : caméra ou fichier ---------- */
+var PHOTOS={},PH={stream:null};
+function photoWidget(id){return '<div class="photo"><label>Photo du titulaire (facultatif)</label><div class="ph-prev" id="'+id+'-prev"><span>Aucune photo</span></div><div class="ph-actions"><button type="button" class="btn alt sm" data-cam="'+id+'">Prendre une photo</button><label class="btn alt sm">Importer un fichier<input type="file" accept="image/*" data-file="'+id+'" hidden></label><button type="button" class="btn alt sm" data-clr="'+id+'">Retirer</button></div><div class="ph-cam" id="'+id+'-cam" hidden><select id="'+id+'-dev" data-devsel="'+id+'" aria-label="Choisir la caméra" hidden></select><video id="'+id+'-vid" autoplay playsinline muted></video><div class="ph-actions"><button type="button" class="btn sm" data-snap="'+id+'">Capturer</button><button type="button" class="btn alt sm" data-stop="'+id+'">Fermer</button></div></div><p class="note" id="'+id+'-msg"></p></div>'}
+function stopStream(){if(PH.stream){PH.stream.getTracks().forEach(function(t){t.stop()});PH.stream=null}}
+function stopCam(){stopStream();document.querySelectorAll(".ph-cam").forEach(function(e){e.hidden=true})}
+function setPhoto(id,u){if(u)PHOTOS[id]=u;else delete PHOTOS[id];var p=$(id+"-prev");if(p)p.innerHTML=u?'<img src="'+u+'" alt="Aperçu de la photo">':'<span>Aucune photo</span>'}
+function cropTo(src,w,h){var cv=document.createElement("canvas");cv.width=300;cv.height=400;var sw=Math.min(w,h*0.75),sh=sw/0.75;cv.getContext("2d").drawImage(src,(w-sw)/2,(h-sh)/2,sw,sh,0,0,300,400);return cv.toDataURL("image/jpeg",0.85)}
+function startStream(id,dev){
+ stopStream();
+ navigator.mediaDevices.getUserMedia({video:dev?{deviceId:{exact:dev}}:{width:{ideal:960},height:{ideal:1280},facingMode:"user"},audio:false}).then(function(s){
+  PH.stream=s;$(id+"-vid").srcObject=s;$(id+"-cam").hidden=false;$(id+"-msg").textContent="";
+  navigator.mediaDevices.enumerateDevices().then(function(ds){var sel=$(id+"-dev"),cams=ds.filter(function(d){return d.kind==="videoinput"});
+   sel.innerHTML=cams.map(function(d,i){return '<option value="'+esc(d.deviceId)+'">'+esc(d.label||"Caméra "+(i+1))+'</option>'}).join("");
+   var tid=s.getVideoTracks()[0].getSettings().deviceId;if(tid)sel.value=tid;sel.hidden=cams.length<2})
+ }).catch(function(){$(id+"-msg").textContent="Accès à la caméra refusé ou impossible ici. Autorisez la caméra dans le navigateur, ou importez un fichier."})}
+function openCam(id){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$(id+"-msg").textContent="Caméra indisponible dans ce navigateur : importez un fichier à la place.";return}
+ startStream(id,null)}
+function fromFile(id,f){
+ var m=$(id+"-msg");
+ if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type)){m.textContent="Format non pris en charge : utilisez une image JPEG, PNG ou WebP.";return}
+ if(f.size>10*1024*1024){m.textContent="Fichier trop lourd (10 Mo maximum).";return}
+ var r=new FileReader();
+ r.onload=function(){var im=new Image();im.onload=function(){setPhoto(id,cropTo(im,im.naturalWidth,im.naturalHeight));m.textContent=""};im.onerror=function(){m.textContent="Image illisible."};im.src=r.result};
+ r.onerror=function(){m.textContent="Lecture du fichier impossible."};
+ r.readAsDataURL(f)}
+function applyPhoto(citId,key){var u=PHOTOS[key];if(u){var t=cit(citId);if(t)t.photo=u}}
+document.addEventListener("click",function(e){
+ var t=e.target.closest("[data-turn],[data-cam],[data-snap],[data-stop],[data-clr]");if(!t)return;
+ if(t.hasAttribute("data-turn")){t.closest(".flipbox").querySelector(".flipper").classList.toggle("turned");return}
+ if(t.dataset.cam){openCam(t.dataset.cam);return}
+ if(t.dataset.snap){var v=$(t.dataset.snap+"-vid");if(v.videoWidth){setPhoto(t.dataset.snap,cropTo(v,v.videoWidth,v.videoHeight));stopCam()}return}
+ if(t.hasAttribute("data-stop")){stopCam();return}
+ if(t.dataset.clr){setPhoto(t.dataset.clr,null)}});
+document.addEventListener("change",function(e){var t=e.target;
+ if(t.dataset&&t.dataset.file){var f=t.files&&t.files[0];if(f)fromFile(t.dataset.file,f);t.value=""}
+ else if(t.dataset&&t.dataset.devsel){startStream(t.dataset.devsel,t.value)}});
+
+/* ---------- Recto / verso ---------- */
+function docCard(o){
+ var c=o.cit||{},ini=((o.prenom||"")[0]||"")+((o.nom||"")[0]||""),ph=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(c.photo||"");
+ var av=ph?'<img class="avatar" alt="Photo de '+esc(o.prenom)+' '+esc(o.nom)+'" src="'+c.photo+'">':'<div class="avatar" aria-hidden="true">'+esc(ini)+'</div>';
+ function dl(rs){return '<dl>'+rs.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join("")+'</dl>'}
+ var top='<div class="doc-top"><span class="flag" aria-hidden="true"></span><div><b>République du Mali</b><small>Un peuple, un but, une foi</small></div><span class="doc-kind">'+esc(o.kind)+'</span></div>';
+ return '<div class="flipbox"><div class="flipper"><article class="doc face front '+o.theme+'" aria-label="Recto">'+top+'<div class="doc-body">'+av+dl(o.rows)+'</div><div class="doc-foot">'+tag(o.statut)+'<small class="note">Code-barres au verso</small></div></article><article class="doc face back '+o.theme+'" aria-label="Verso"><div class="strip"></div><div class="doc-back">'+dl(o.back||[])+'<div class="sign">Signature du titulaire</div>'+barcode(o.code)+'<small class="note">Document fictif de démonstration</small></div></article></div><button type="button" class="btn alt sm" data-turn>Retourner la carte</button> '+(c.id?'<button type="button" class="btn alt sm" data-cit="'+esc(c.id)+'">Voir le dossier</button>':'')+'</div>'}
+function docCardOld(o){
+ var ini=((o.prenom||"")[0]||"")+((o.nom||"")[0]||"");
+ var dl=o.rows.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join("");
+ return '<article class="doc '+o.theme+'"><div class="doc-top"><span class="flag" aria-hidden="true"></span><div><b>République du Mali</b><small>Un peuple, un but, une foi</small></div><span class="doc-kind">'+esc(o.kind)+'</span></div><div class="doc-body"><div class="avatar" aria-hidden="true">'+esc(ini)+'</div><dl>'+dl+'</dl></div><div class="doc-foot">'+tag(o.statut)+barcode(o.code)+'</div></article>'}
+function permitCard(l){var c=cit(l.citizen)||{};
+ return docCard({cit:c,back:[["Permis n°",l.no],["NINA",l.citizen],["Région d’émission",l.no.slice(0,3)]],theme:"permis",kind:"Permis de conduire",prenom:c.prenom,nom:c.nom,statut:l.statut,code:l.no,rows:[["Nom",c.nom],["Prénoms",c.prenom],["Né(e) le",c.naissance],["Catégories",l.cats],["Permis n°",l.no],["NINA",l.citizen],["Délivré le",l.delivre],["Expire le",l.expire]]})}
+function idCard(k){var c=cit(k.citizen)||{};
+ return docCard({cit:c,back:[["Carte n°",k.no],["NINA",k.citizen],["Lieu de naissance",c.ville||"–"]],theme:"cni",kind:"Carte d’identité nationale",prenom:c.prenom,nom:c.nom,statut:k.statut,code:k.no,rows:[["Nom",c.nom],["Prénoms",c.prenom],["Né(e) le",c.naissance],["Lieu",c.ville||"–"],["NINA",k.citizen],["Carte n°",k.no],["Délivrée le",k.delivre],["Expire le",k.expire]]})}
+function permitCardOld(l){
+ var c=cit(l.citizen)||{};
+ return '<div class="card"><div><h3>'+esc(c.prenom)+" "+esc(c.nom)+'</h3><small>NINA '+esc(l.citizen)+" · né(e) le "+esc(c.naissance)+'</small><p style="margin:8px 0 0">Catégories : <b>'+esc(l.cats)+'</b><br>Délivré le '+esc(l.delivre)+", expire le "+esc(l.expire)+'<br>'+tag(l.statut)+'</p></div>'+barcode(l.no)+'</div>'}
+function idCardOld(k){var c=cit(k.citizen)||{};return '<div class="card" style="border-color:var(--gold)"><div><h3>Carte d’identité nationale</h3><p style="margin:6px 0 0"><b>'+esc(c.prenom)+" "+esc(c.nom)+'</b><br><small>NINA '+esc(k.citizen)+" · né(e) le "+esc(c.naissance)+(c.ville?" à "+esc(c.ville):"")+'</small><br>Délivrée le '+esc(k.delivre)+", expire le "+esc(k.expire)+'<br>'+tag(k.statut)+'</p></div>'+barcode(k.no)+'</div>'}
+function vehTable(list){
+ if(!list.length)return '<p class="note">Aucun véhicule lié à ce permis.</p>';
+ return '<div class="tbl"><table><tr><th>Plaque</th><th>Type</th><th>Marque</th><th>Couleur</th><th>Statut</th></tr>'+list.map(function(v){return '<tr><td><b>'+esc(v.plaque)+'</b></td><td>'+esc(v.type)+'</td><td>'+esc(v.marque)+'</td><td>'+esc(v.couleur)+'</td><td>'+tag(v.statut)+'</td></tr>'}).join("")+'</table></div>'}
+/* Normalise : sans accents, minuscules (« Segou » = « Ségou ») */
+function norm(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/\s+/g," ")}
+var REGN={bamako:"BKO",segou:"SEG",sikasso:"SIK",kayes:"KYS",koulikoro:"KLK",mopti:"MPT",tombouctou:"TOM",gao:"GAO",kidal:"KID",menaka:"MEN",taoudenit:"TAO",kati:"KLK",koutiala:"SIK",bougouni:"SIK",san:"SEG",kita:"KYS",nioro:"KYS",djenne:"MPT"};
+function regionOf(v){return REGN[norm(v)]||null}
+var NINA_MSG="NINA invalide : « ML » suivi de 10 chiffres (exemple : ML4081726350).";
+function ninaOk(s){return /^ML\d{10}$/.test(s)}
+/* Retourne {id, rec} (rec = nouveau citoyen à enregistrer) ou {err}. Le NINA est obligatoire. */
+function resolveCitizen(nina,n,p,d,ville){
+ nina=String(nina||"").trim().toUpperCase();
+ var dup=db.citizens.find(function(x){return norm(x.nom)===norm(n)&&norm(x.prenom)===norm(p)&&x.naissance===d});
+ if(dup&&nina&&dup.id!==nina)return{err:"Ce citoyen existe déjà dans le registre (NINA "+dup.id+"). Aucun doublon n’est accepté."};
+ if(!nina)return{err:"Le NINA est obligatoire : il existe déjà pour chaque personne et n’est jamais créé ici."};
+ if(!ninaOk(nina))return{err:NINA_MSG};
+ var c=cit(nina);
+ if(c){if(norm(c.nom)!==norm(n)||norm(c.prenom)!==norm(p)||c.naissance!==d)return{err:"Ce NINA appartient déjà à un autre citoyen (identité différente)."};return{id:nina,rec:null}}
+ return{id:nina,rec:{id:nina,nom:n,prenom:p,naissance:d,ville:ville}}}
+function rnd(n){var a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",s="",r=crypto.getRandomValues(new Uint32Array(n));for(var i=0;i<n;i++)s+=a[r[i]%a.length];return s}
+/* Numéro de permis : région, année, code aléatoire. Aucun lien avec le NINA. */
+function nextNo(ville){var n,reg=regionOf(ville);do{n=reg+"-"+String(new Date().getFullYear()).slice(2)+"-"+rnd(6)}while(lic(n));return n}
+function today(){return new Date().toISOString().slice(0,10)}
+function plusYears(n){var d=new Date();d.setFullYear(d.getFullYear()+n);return d.toISOString().slice(0,10)}
+function msg(id,cls,t){document.getElementById(id).innerHTML='<div class="msg '+cls+'">'+t+'</div>'}
+function val(id){return document.getElementById(id).value.trim()}
+
+/* ---------- Vues ---------- */
+var views={
+verifier:function(){
+ return '<div class="stats"><div class="stat"><b>'+db.citizens.length+'</b><span>Citoyens</span></div><div class="stat"><b>'+db.licenses.length+'</b><span>Permis</span></div><div class="stat"><b>'+db.vehicles.length+'</b><span>Véhicules</span></div><div class="stat"><b>'+db.requests.filter(function(r){return r.statut==="En attente"}).length+'</b><span>Demandes en attente</span></div></div>'+
+ '<div class="panel"><h2>Vérifier un permis ou une plaque</h2><div class="row"><div><label for="q">Permis, plaque, carte d’identité ou NINA</label><input id="q" placeholder="N° de permis, plaque, N° de carte ou NINA"></div></div><button class="btn" id="go">Rechercher</button><div id="res"></div><p class="note">Essayez SEG-26-4H8W2R : le permis est suspendu, donc le contrôle le signale.</p></div>'},
+permis:function(){
+ return editPermit()+'<div class="panel"><h2>Délivrer un nouveau permis</h2><div class="row"><div><label for="n">Nom</label><input id="n"></div><div><label for="p">Prénom</label><input id="p"></div><div><label for="d">Date de naissance</label><input id="d" type="date"></div><div><label for="v">Lieu de naissance</label><input id="v" list="villes" placeholder="Ségou, Kayes, Bamako…"></div><div><label for="nina">NINA (obligatoire)</label><input id="nina" maxlength="12" placeholder="ML + 10 chiffres" autocomplete="off" style="text-transform:uppercase"></div><div><label for="c">Catégories</label><select id="c"><option>A</option><option selected>B</option><option>B, C</option><option>D</option></select></div><div><label for="orig">Type de demande</label><select id="orig"><option value="conversion">Remplacement d’un ancien permis</option><option value="examen">Nouveau permis (examens réussis)</option></select></div><div id="bc"><label for="anc">Numéro de l’ancien permis</label><input id="anc"></div><div id="be" hidden><label for="exd">Date de réussite aux examens</label><input id="exd" type="date"></div><div id="br" hidden><label for="exr">Référence de l’examen</label><input id="exr" placeholder="EX-2026-0123"></div></div>'+photoWidget("pp")+'<button class="btn" id="emit">Délivrer le permis</button><div id="out"></div></div>'+
+ '<div class="panel"><h2>Permis délivrés</h2><div class="tbl"><table><tr><th>Numéro</th><th>Titulaire</th><th>Catégories</th><th>Statut</th><th></th></tr>'+db.licenses.map(function(l){var c=cit(l.citizen)||{};return '<tr><td>'+esc(l.no)+'</td><td>'+nameBtn(c)+'</td><td>'+esc(l.cats)+'</td><td>'+tag(l.statut)+'</td><td>'+permActions(l)+'</td></tr>'}).join("")+'</table></div></div>'},
+plaques:function(){
+ return '<div class="panel"><h2>Immatriculer un véhicule</h2><p class="note" style="margin-top:0">Chaque plaque est liée au permis du propriétaire. Un permis suspendu bloque l’immatriculation.</p><div class="row"><div><label for="pm">Permis du propriétaire</label><input id="pm" placeholder="BKO-26-7K3Q9M"></div><div><label for="pl">Plaque</label><input id="pl" placeholder="AB-1234-BKO"></div><div><label for="ty">Type</label><select id="ty"><option>Voiture</option><option>Moto</option><option>Camion</option><option>Tricycle</option><option>Autre engin</option></select></div><div><label for="ma">Marque et modèle</label><input id="ma"></div><div><label for="co">Couleur</label><input id="co"></div></div><button class="btn" id="reg">Immatriculer</button><div id="out"></div></div>'+
+ '<div class="panel"><h2>Registre des plaques</h2><div class="tbl"><table><tr><th>Plaque</th><th>Type</th><th>Marque</th><th>Propriétaire</th><th>Statut</th><th></th></tr>'+db.vehicles.map(function(v){return '<tr><td><b>'+esc(v.plaque)+'</b></td><td>'+esc(v.type)+'</td><td>'+esc(v.marque)+'</td><td>'+ownerBtn(v.permis)+'</td><td>'+tag(v.statut)+'</td><td>'+(can("admin")?'<button class="btn alt sm" data-pl="'+esc(v.plaque)+'">'+(v.statut==="Valide"?"Désactiver":"Réactiver")+'</button>':'<span class="note">Lecture seule</span>')+'</td></tr>'}).join("")+'</table></div></div>'},
+enroler:function(){
+ var pend=db.requests;
+ return '<div class="panel"><h2>Demande d’un nouveau permis (portail citoyen)</h2><p class="note" style="margin-top:0">Pour les détenteurs d’un ancien permis papier. L’agent vérifie la demande avant l’émission.</p><div class="row"><div><label for="on">Numéro de l’ancien permis</label><input id="on"></div><div><label for="nn">Nom</label><input id="nn"></div><div><label for="np">Prénom</label><input id="np"></div><div><label for="nd">Date de naissance</label><input id="nd" type="date"></div><div><label for="nv">Lieu de naissance</label><input id="nv" list="villes"></div><div><label for="nnina">NINA (obligatoire)</label><input id="nnina" maxlength="12" placeholder="ML + 10 chiffres" autocomplete="off" style="text-transform:uppercase"></div><div><label for="nc">Catégories</label><select id="nc"><option>A</option><option selected>B</option><option>B, C</option><option>D</option></select></div></div>'+photoWidget("pe")+'<button class="btn" id="req">Envoyer la demande</button><div id="out"></div></div>'+
+ '<div class="panel"><h2>Demandes à traiter (agent)</h2>'+(pend.length?'<div class="tbl"><table><tr><th>Ancien permis</th><th>Demandeur</th><th>Statut</th><th></th></tr>'+pend.map(function(r,i){return '<tr><td>'+esc(r.ancien)+'</td><td>'+esc(r.prenom)+" "+esc(r.nom)+'</td><td>'+tag(r.statut)+'</td><td>'+(r.statut==="En attente"&&can("super")?'<button class="btn sm" data-ok="'+i+'">Approuver</button> <button class="btn alt sm" data-no="'+i+'">Refuser</button>':esc(r.resultat||""))+'</td></tr>'}).join("")+'</table></div>':'<p class="note">Aucune demande pour le moment.</p>')+'</div>'},
+cartes:function(){
+ var libres=db.citizens;
+ return '<div class="panel"><h2>Émettre une carte d’identité</h2><p class="note" style="margin-top:0">Le NINA du citoyen est le même pour la carte, le permis et les plaques. Choisissez un citoyen du registre ou créez-en un.</p><div class="row"><div><label for="cs">Citoyen</label><select id="cs"><option value="">Nouveau citoyen</option>'+libres.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.id)+" – "+esc(c.prenom)+" "+esc(c.nom)+'</option>'}).join("")+'</select></div><div><label for="cn">Nom</label><input id="cn"></div><div><label for="cp">Prénom</label><input id="cp"></div><div><label for="cd">Date de naissance</label><input id="cd" type="date"></div><div><label for="cv">Lieu de naissance</label><input id="cv" list="villes"></div><div><label for="cnina">NINA (nouveau citoyen, obligatoire)</label><input id="cnina" maxlength="12" placeholder="ML + 10 chiffres" autocomplete="off" style="text-transform:uppercase"></div></div>'+photoWidget("pc")+'<button class="btn" id="ecard">Émettre la carte</button><div id="out"></div></div>'+
+ '<div class="panel"><h2>Cartes délivrées</h2><div class="tbl"><table><tr><th>Numéro</th><th>Titulaire</th><th>Expire le</th><th>Statut</th><th></th></tr>'+db.cards.map(function(k){var c=cit(k.citizen)||{};return '<tr><td>'+esc(k.no)+'</td><td>'+nameBtn(c)+'</td><td>'+esc(k.expire)+'</td><td>'+tag(k.statut)+'</td><td>'+(can("super")?'<button class="btn alt sm" data-rev="'+esc(k.no)+'">'+(k.statut==="Valide"?"Révoquer":"Rétablir")+'</button>':'<span class="note">Lecture seule</span>')+'</td></tr>'}).join("")+'</table></div></div>'},
+dossier:function(){
+ var c=cit(DOS);if(!c)return '<div class="panel"><p>Choisissez un nom dans une liste pour ouvrir son dossier.</p></div>';
+ var ls=db.licenses.filter(function(l){return l.citizen===c.id}),ks=db.cards.filter(function(k){return k.citizen===c.id}),vs=db.vehicles.filter(function(v){return ls.some(function(l){return l.no===v.permis})});
+ var ed=EDC===c.id&&can("admin")?'<div class="row" style="margin-top:12px"><div><label for="en">Nom</label><input id="en" value="'+esc(c.nom)+'"></div><div><label for="ep">Prénoms</label><input id="ep" value="'+esc(c.prenom)+'"></div><div><label for="ed">Naissance</label><input id="ed" type="date" value="'+esc(c.naissance)+'"></div><div><label for="ev">Lieu</label><input id="ev" list="villes" value="'+esc(c.ville)+'"></div><div><label for="em">Motif (obligatoire)</label><input id="em"></div></div><button class="btn" id="ecsave">Enregistrer</button> <button class="btn alt" id="ecancel">Annuler</button><div id="eout"></div>':(can("admin")?'<button class="btn alt sm" data-edcit="'+esc(c.id)+'">Modifier l’identité</button>':'');
+ return '<div class="panel"><h2>'+esc(c.prenom)+' '+esc(c.nom)+'</h2><p class="note" style="margin-top:0">NINA '+esc(c.id)+', né(e) le '+esc(c.naissance)+', '+esc(c.ville||"lieu non indiqué")+'</p>'+ed+'</div><div class="panel"><h2>Cartes d’identité</h2>'+(ks.length?ks.map(function(k){return idCard(k)}).join(""):'<p class="note">Aucune carte.</p>')+'</div><div class="panel"><h2>Permis</h2>'+(ls.length?ls.map(function(l){return permitCard(l)}).join(""):'<p class="note">Aucun permis.</p>')+'</div><div class="panel"><h2>Plaques et véhicules</h2>'+vehTable(vs)+'</div>'},
+agents:function(){
+ return '<div class="panel"><h2>Créer un compte</h2><div class="row"><div><label for="an">Nom complet</label><input id="an"></div><div><label for="au">Identifiant</label><input id="au" autocomplete="off"></div><div><label for="ar">Rôle</label><select id="ar"><option value="agent">Agent</option><option value="super">Super agent</option><option value="admin">Administrateur</option></select></div><div><label for="ap">Mot de passe temporaire (12 car. min.)</label><input id="ap" type="password" autocomplete="new-password"></div></div><button class="btn" id="anew">Créer le compte</button><div id="out"></div></div><div class="panel"><h2>Comptes</h2><div class="tbl"><table><tr><th>Nom</th><th>Identifiant</th><th>Rôle</th><th>Statut</th><th></th></tr>'+db.agents.map(function(a){return '<tr><td>'+esc(a.nom)+'</td><td>'+esc(a.user)+'</td><td>'+ROLE_FR[a.role]+'</td><td>'+tag(a.actif?"Valide":"Désactivé")+'</td><td>'+(a.user===ME.user?'<span class="note">Vous</span>':'<button class="btn alt sm" data-ag="'+esc(a.user)+'">'+(a.actif?"Désactiver":"Réactiver")+'</button>')+'</td></tr>'}).join("")+'</table></div></div>'},
+journal:function(){
+ return '<div class="panel"><h2>Journal d’audit</h2><p class="msg '+(logOk()?"ok":"err")+'">'+(logOk()?"Chaîne d’audit intacte.":"Altération détectée dans le journal.")+'</p><div class="tbl"><table><tr><th>Date</th><th>Agent</th><th>Action</th><th>Empreinte</th></tr>'+db.log.slice(0,100).map(function(e){return '<tr><td>'+esc(fd(e.t))+'</td><td>'+esc(e.u)+' ('+esc(e.r)+')</td><td>'+esc(e.a)+'</td><td><small class="note">'+esc(e.h)+'</small></td></tr>'}).join("")+'</table></div></div>'}
+};
+var names={verifier:"Vérifier",cartes:"Carte d’identité",permis:"Permis",plaques:"Plaques",enroler:"Nouveau permis",journal:"Journal",agents:"Comptes",dossier:"Dossier"};
+var cur="verifier";
+function show(v){
+ if(!ME){login();return}
+ if(NEED[v]&&!can(NEED[v]))v="verifier";
+ cur=v;stopCam();PHOTOS={};
+ document.getElementById("tabs").innerHTML=Object.keys(names).filter(function(k){return !HID[k]&&(!NEED[k]||can(NEED[k]))}).map(function(k){return '<button role="tab" aria-selected="'+(k===v)+'" data-tab="'+k+'">'+names[k]+'</button>'}).join("")+'<span class="who">'+esc(ME.nom)+' ('+ROLE_FR[ME.role]+') <button class="btn alt sm" data-out>Déconnexion</button></span>';
+ document.getElementById("view").innerHTML=views[v]();
+ bind();
+ try{if(location.hash!=="#"+v)history.replaceState(null,"","#"+v)}catch(e){}
+}
+function $(id){return document.getElementById(id)}
+function on(id,fn){var e=$(id);if(e)e.onclick=fn}
+function bind(){
+ document.querySelectorAll("[data-tab]").forEach(function(b){b.onclick=function(){show(b.dataset.tab)}});
+ on("go",function(){
+  var q=val("q").toUpperCase(),out="";
+  var l=lic(q),v=db.vehicles.find(function(x){return x.plaque===q});
+  if(v&&!l)l=lic(v.permis);
+  if(!l){var cd=db.cards.find(function(x){return x.no===q||x.citizen===q});
+  if(cd){var ll=db.licenses.find(function(x){return x.citizen===cd.citizen});$("res").innerHTML=idCard(cd)+(ll?'<h3 style="margin:14px 0 6px;font-size:17px">Permis lié</h3>'+permitCard(ll):'<p class="note">Aucun permis lié à ce citoyen.</p>');log("Vérification : "+q);return}
+  msg("res","err","Aucun résultat pour « "+esc(q)+" ».");return}
+  var mine=db.vehicles.filter(function(x){return x.permis===l.no});
+  out=(v?'<p>Plaque <b>'+esc(v.plaque)+'</b> (' +esc(v.marque)+') liée au permis ci-dessous.</p>':'')+permitCard(l)+'<h3 style="margin:14px 0 6px;font-size:17px">Véhicules liés</h3>'+vehTable(mine)+(l.statut!=="Valide"?'<div class="msg err">Permis '+esc(l.statut.toLowerCase())+' : conduite non autorisée.</div>':'');
+  $("res").innerHTML=out;log("Vérification : "+q)});
+ var og=$("orig");if(og)og.onchange=function(){var c=og.value==="conversion";$("bc").hidden=!c;$("be").hidden=c;$("br").hidden=c};
+ on("emit",function(){
+  var n=val("n"),p=val("p"),d=val("d");
+  if(!n||!p||!d){msg("out","err","Renseignez le nom, le prénom et la date de naissance.");return}
+  var v=val("v");
+  if(!regionOf(v)){msg("out","err","Lieu de naissance inconnu : indiquez une région ou une ville du Mali (Ségou, Kayes, Bamako…).");return}
+  var rc=resolveCitizen(val("nina"),n,p,d,v);
+  if(rc.err){msg("out","err",rc.err);return}
+  var id=rc.id,orig=val("orig"),extra={};
+  if(orig==="conversion"){
+   if(!val("anc")){msg("out","err","Indiquez le numéro de l’ancien permis.");return}
+   if(db.licenses.some(function(x){return norm(x.ancien)===norm(val("anc"))})||db.requests.some(function(x){return norm(x.ancien)===norm(val("anc"))&&x.statut==="Approuvée"})){msg("out","err","Cet ancien permis a déjà été converti.");return}
+   extra={origine:"Remplacement",ancien:val("anc")}
+  }else{
+   if(!val("exd")||!val("exr")){msg("out","err","Indiquez la date de réussite et la référence de l’examen.");return}
+   if(val("exd")>today()){msg("out","err","La date de réussite ne peut pas être dans le futur.");return}
+   extra={origine:"Examen",examen:val("exr")+" ("+val("exd")+")"}
+  }
+  if(db.licenses.some(function(x){return x.citizen===id&&(x.statut==="Valide"||x.statut==="Suspendu")})){msg("out","err","Ce citoyen a déjà un permis actif.");return}
+  if(rc.rec)db.citizens.push(rc.rec);applyPhoto(id,"pp");
+  var l={no:nextNo(v),citizen:id,cats:val("c"),delivre:today(),expire:plusYears(10),statut:"Valide",origine:extra.origine,ancien:extra.ancien,examen:extra.examen};db.licenses.push(l);
+  log("Permis "+l.no+" délivré ("+(orig==="conversion"?"remplacement de "+extra.ancien:"examen "+extra.examen)+") pour "+p+" "+n);show("permis");$("out").innerHTML=permitCard(l)});
+ document.querySelectorAll("[data-flip]").forEach(function(b){b.onclick=function(){var l=lic(b.dataset.flip);if(!can(l.statut==="Désactivé"?"admin":"super"))return;l.statut=l.statut==="Valide"?"Suspendu":"Valide";log("Permis "+l.no+" : "+l.statut);show("permis")}});
+ on("reg",function(){
+  var l=lic(val("pm")),pl=val("pl").toUpperCase();
+  if(!l){msg("out","err","Ce numéro de permis n’existe pas dans le registre.");return}
+  if(l.statut!=="Valide"){msg("out","err","Permis "+esc(l.statut.toLowerCase())+" : immatriculation refusée.");return}
+  if(!/^[A-Z]{2}-\d{4}-[A-Z]{3}$/.test(pl)){msg("out","err","Format attendu : AB-1234-BKO (deux lettres, quatre chiffres, code de région).");return}
+  if(db.vehicles.some(function(v){return v.plaque===pl})){msg("out","err","Cette plaque est déjà attribuée.");return}
+  db.vehicles.push({plaque:pl,type:val("ty"),marque:val("ma"),couleur:val("co"),permis:l.no,statut:"Valide"});
+  log("Plaque "+pl+" liée au permis "+l.no);show("plaques");msg("out","ok","Véhicule immatriculé : "+esc(pl)+" lié au permis "+esc(l.no)+".")});
+ on("req",function(){
+  var r={ancien:val("on"),nom:val("nn"),prenom:val("np"),naissance:val("nd"),ville:val("nv"),nina:val("nnina").toUpperCase(),photo:PHOTOS.pe||null,cats:val("nc"),statut:"En attente"};
+  if(!r.ancien||!r.nom||!r.prenom||!r.naissance){msg("out","err","Renseignez l’ancien permis, le nom, le prénom et la date de naissance.");return}
+  if(!regionOf(r.ville)){msg("out","err","Lieu de naissance inconnu : indiquez une région ou une ville du Mali.");return}
+  if(!r.nina||!ninaOk(r.nina)){msg("out","err",NINA_MSG);return}
+  if(db.requests.some(function(x){return norm(x.ancien)===norm(r.ancien)&&x.statut!=="Refusée"})){msg("out","err","Une demande existe déjà pour cet ancien permis.");return}
+  db.requests.push(r);log("Demande d’enrôlement reçue : "+r.prenom+" "+r.nom);show("enroler");msg("out","ok","Demande envoyée. Un agent la traitera sous peu.")});
+ document.querySelectorAll("[data-ok]").forEach(function(b){b.onclick=function(){
+  var r=db.requests[b.dataset.ok];
+  var rc=resolveCitizen(r.nina||"",r.nom,r.prenom,r.naissance,r.ville);
+  if(rc.err){r.statut="Refusée";r.resultat=rc.err;log("Demande refusée : "+r.nom);show("enroler");return}
+  var id=rc.id;
+  if(db.licenses.some(function(x){return x.citizen===id&&(x.statut==="Valide"||x.statut==="Suspendu")})){r.statut="Refusée";r.resultat="Doublon : ce citoyen a déjà un permis actif.";log("Demande refusée (doublon) : "+r.nom);show("enroler");return}
+  if(rc.rec)db.citizens.push(rc.rec);if(r.photo){var tc=cit(id);if(tc)tc.photo=r.photo}
+  var l={no:nextNo(r.ville),citizen:id,cats:r.cats,delivre:today(),expire:plusYears(10),statut:"Valide"};db.licenses.push(l);
+  r.statut="Approuvée";r.resultat="Nouveau permis "+l.no;log("Demande approuvée → "+l.no);show("enroler")}});
+ document.querySelectorAll("[data-no]").forEach(function(b){b.onclick=function(){var r=db.requests[b.dataset.no];r.statut="Refusée";r.resultat="Refusée par l’agent";log("Demande refusée : "+r.nom);show("enroler")}});
+ on("ecard",function(){var s=val("cs"),id=s;
+  if(!s){var n=val("cn"),p=val("cp"),d=val("cd");if(!n||!p||!d){msg("out","err","Renseignez le nom, le prénom et la date de naissance.");return}
+   var rc=resolveCitizen(val("cnina"),n,p,d,val("cv"));
+   if(rc.err){msg("out","err",rc.err);return}
+   id=rc.id;if(rc.rec)db.citizens.push(rc.rec)}
+  if(db.cards.some(function(x){return x.citizen===id&&x.statut==="Valide"})){msg("out","err","Ce citoyen a déjà une carte valide.");return}
+  applyPhoto(id,"pc");var k={no:"CNI-"+String(db.cards.length+1).padStart(4,"0"),citizen:id,delivre:today(),expire:plusYears(10),statut:"Valide"};db.cards.push(k);log("Carte "+k.no+" émise pour "+id);show("cartes");$("out").innerHTML=idCard(k)});
+ document.querySelectorAll("[data-rev]").forEach(function(b){b.onclick=function(){var k=db.cards.find(function(x){return x.no===b.dataset.rev});k.statut=k.statut==="Valide"?"Révoquée":"Valide";log("Carte "+k.no+" : "+k.statut);show("cartes")}});
+ document.querySelectorAll("[data-edp]").forEach(function(b){b.onclick=function(){if(!can("admin"))return;EDP=b.dataset.edp;show("permis")}});
+ document.querySelectorAll("[data-deact]").forEach(function(b){b.onclick=function(){if(!can("admin"))return;var l=lic(b.dataset.deact);l.statut="Désactivé";log("Permis "+l.no+" désactivé");show("permis")}});
+ document.querySelectorAll("[data-pl]").forEach(function(b){b.onclick=function(){if(!can("admin"))return;var v=db.vehicles.find(function(x){return x.plaque===b.dataset.pl});v.statut=v.statut==="Valide"?"Désactivé":"Valide";log("Plaque "+v.plaque+" : "+v.statut);show("plaques")}});
+ document.querySelectorAll("[data-edcit]").forEach(function(b){b.onclick=function(){if(!can("admin"))return;EDC=b.dataset.edcit;show("dossier")}});
+ document.querySelectorAll("[data-ag]").forEach(function(b){b.onclick=function(){if(!can("admin"))return;var a=db.agents.find(function(x){return x.user===b.dataset.ag});if(!a||a.user===ME.user)return;a.actif=!a.actif;log("Compte "+a.user+(a.actif?" réactivé":" désactivé"));show("agents")}});
+ on("ecancel",function(){EDP=null;EDC=null;show(cur)});
+ on("esave",function(){
+  if(!can("admin"))return;var l=lic(EDP),e=val("ee"),m=val("er");
+  if(!m){msg("eout","err","Indiquez le motif de la modification.");return}
+  if(!e||e<=l.delivre){msg("eout","err","La date d’expiration doit suivre la date de délivrance ("+esc(l.delivre)+").");return}
+  var av=l.cats+" / "+l.expire;l.cats=val("ec");l.expire=e;
+  log("Permis "+l.no+" modifié ("+av+" → "+l.cats+" / "+l.expire+"). Motif : "+m);EDP=null;show("permis")});
+ on("ecsave",function(){
+  if(!can("admin"))return;var c=cit(EDC),n=val("en"),p=val("ep"),d=val("ed"),v=val("ev"),m=val("em");
+  if(!n||!p||!d||!m){msg("eout","err","Renseignez le nom, les prénoms, la date de naissance et le motif.");return}
+  if(db.citizens.some(function(x){return x.id!==c.id&&norm(x.nom)===norm(n)&&norm(x.prenom)===norm(p)&&x.naissance===d})){msg("eout","err","Doublon : un autre citoyen a la même identité.");return}
+  log("Identité "+c.id+" modifiée ("+c.prenom+" "+c.nom+", "+c.naissance+" → "+p+" "+n+", "+d+"). Motif : "+m);
+  c.nom=n;c.prenom=p;c.naissance=d;c.ville=v;EDC=null;show("dossier")});
+ on("anew",function(){
+  if(!can("admin"))return;var n=val("an"),u=val("au").toLowerCase(),r=val("ar"),pw=$("ap").value;
+  if(!n||!/^[a-z0-9._-]{3,20}$/.test(u)){msg("out","err","Nom requis ; identifiant de 3 à 20 caractères (minuscules, chiffres, . _ -).");return}
+  if(db.agents.some(function(a){return a.user===u})){msg("out","err","Cet identifiant existe déjà.");return}
+  if(!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{12,}$/.test(pw)){msg("out","err","Mot de passe trop faible : 12 caractères minimum avec majuscule, minuscule, chiffre et symbole.");return}
+  db.agents.push({user:u,nom:n,role:r,pass:hsh("sel-ml|"+pw),actif:true});log("Compte créé : "+u+" ("+r+")");show("agents");msg("out","ok","Compte créé : "+esc(u)+".")});
+}
+var h=(location.hash||"").slice(1);show(views[h]?h:"verifier");
+window.addEventListener("hashchange",function(){var k=location.hash.slice(1);if(views[k]&&k!==cur)show(k)});
+</script>
+</body>
+</html>
