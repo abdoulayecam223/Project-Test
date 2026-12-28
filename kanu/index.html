@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanu – Rencontres halal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+/* VOICE: chaleureux, digne, sérieux — on vient ici pour le mariage (nikah), pas pour jouer.
+   IDEA: le bogolan, tissu de boue malien : chaque profil est un pan de tissu peint.
+   PICTURE: la carte-profil elle-même, motif bogolan généré, photo voilée jusqu'à l'accord mutuel.
+   COLOUR and TYPE: indigo profond dominant, ocre de terre en soutien, vert du drapeau pour « oui » ; Sora + Nunito Sans.
+   LAYOUT: barre d'onglets fixe, une carte à la fois, colonne calme ; liste + discussion côte à côte au-dessus de 860px. */
+:root{color-scheme:light dark;--bg:light-dark(#F6F1E7,#12131C);--card:light-dark(#FFFFFF,#1C1E2B);--ink:light-dark(#1B1A22,#EEEAE0);--soft:light-dark(#6A6458,#A9A49A);--ind:light-dark(#1E2B5E,#8FA3EA);--indf:#1E2B5E;--ocre:#C9821F;--ocre2:light-dark(#F3E2C4,#3A2C17);--vert:light-dark(#0B7A38,#4CC27E);--rouge:light-dark(#B3261E,#F08A82);--line:light-dark(#E2D9C8,#2E3142)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Nunito Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:26px}h3{font-size:19px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 20px;font-weight:700}
+:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--indf);color:#F6F1E7}
+.top .in{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px;padding:8px max(4vw,14px);flex-wrap:wrap}
+.logo{font:700 24px Sora,sans-serif;display:flex;align-items:center;gap:8px;margin-inline-end:auto}
+.logo small{font:600 13px 'Nunito Sans';opacity:.8}
+nav{display:flex;gap:4px}
+nav a{color:inherit;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px}
+nav a[aria-current=page]{background:#F6F1E7;color:#1E2B5E}
+.badge{background:var(--ocre);color:#1B1A22;border-radius:99px;font-size:13px;padding:0 7px}
+.strip{height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Crect width='40' height='10' fill='%23C9821F'/%3E%3Cpath d='M0 10 L10 0 L20 10 L30 0 L40 10' fill='none' stroke='%231E2B5E' stroke-width='3'/%3E%3C/svg%3E")}
+main{max-width:1100px;margin:auto;padding:24px max(4vw,14px) 60px}
+.sample{font-size:13px;color:var(--soft)}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--ocre2);font-size:14px;font-weight:600;margin:0 6px 6px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+/* onboarding */
+.onb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:start}
+.onb .intro p{max-width:46ch}
+.rules{list-style:none;padding:0;margin:18px 0}
+.rules li{padding:10px 0 10px 34px;border-top:1px solid var(--line);position:relative}
+.rules li::before{content:"";position:absolute;left:4px;top:15px;width:16px;height:16px;border-radius:4px;background:var(--ocre);transform:rotate(45deg)}
+form .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+label{display:block;font-weight:700;font-size:14px}
+label span{color:var(--rouge)}
+input,select,textarea{width:100%;margin-top:4px;padding:10px 12px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+textarea{min-height:84px;resize:vertical}
+.full{grid-column:1/-1}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.check input{width:22px;min-height:22px;height:22px;margin-top:2px;flex:none}
+.wali{border-left:4px solid var(--ocre);padding:10px 14px;background:var(--ocre2);border-radius:8px}
+.err{color:var(--rouge);font-weight:700;min-height:1.5em}
+.pri{background:var(--ind);color:var(--bg)}.ok{background:var(--vert);color:#fff}.ghost{background:transparent;border:1.5px solid var(--line)}
+:root[data-theme=dark] .ok,.ok{color:light-dark(#fff,#0B1A10)}
+/* découvrir */
+.disc{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+.filters{display:grid;gap:12px}.filters h3,.filters p{grid-column:1/-1}
+.pcard{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line);max-width:560px;box-shadow:0 18px 40px -24px rgba(20,20,40,.45)}
+.pcard.in{animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.pcard.in{animation:none}}
+.cloth{position:relative;aspect-ratio:4/3;display:grid;place-items:center}
+.cloth svg{position:absolute;inset:0;width:100%;height:100%}
+.cloth .ini{position:relative;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;font:700 44px Sora,sans-serif;background:#F6F1E7;color:#1E2B5E;box-shadow:0 0 0 6px rgba(246,241,231,.35)}
+.cloth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.veil{position:absolute;left:12px;bottom:12px;background:rgba(15,18,40,.78);color:#F6F1E7;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px}
+.pbody{padding:18px 20px 20px}
+.pbody h2 small{font:600 18px 'Nunito Sans';color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin:12px 0;font-size:15px}
+.facts b{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.acts .ok{flex:1}
+.link{background:none;padding:0 4px;min-height:44px;color:var(--soft);font-weight:600;text-decoration:underline}
+.empty{text-align:center;padding:40px 20px}
+/* relations */
+.rel{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;min-height:520px}
+.mlist{display:grid;gap:8px;align-content:start}
+.mitem{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;font-weight:600;min-height:64px}
+.mitem[aria-current=true]{border-color:var(--ind)}
+.av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 18px Sora;color:#F6F1E7;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.mitem small{display:block;color:var(--soft);font-weight:400;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.chead{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.chead .who{margin-inline-end:auto}
+.wbar{background:var(--ocre2);font-size:14px;padding:8px 16px}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;max-height:56vh;min-height:300px}
+.m{max-width:78%;padding:8px 12px;border-radius:16px;background:var(--bg);overflow-wrap:anywhere}
+.m.me{align-self:flex-end;background:var(--ind);color:var(--bg)}
+.m.sys{align-self:center;background:transparent;color:var(--soft);font-size:13px;text-align:center}
+.m time{display:block;font-size:13px;opacity:.7}
+.compose{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.compose input{margin:0}
+.quick{display:flex;gap:6px;padding:8px 10px 0;overflow-x:auto}
+.quick button{flex:none;min-height:36px;padding:0 12px;font-size:14px;font-weight:600;background:var(--ocre2)}
+/* modal */
+dialog{border:0;border-radius:18px;padding:22px;max-width:420px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,12,30,.55)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--indf);color:#F6F1E7;padding:12px 20px;border-radius:99px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media(max-width:860px){.onb,.disc,.rel{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.rel .mlist{grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);overflow-x:auto}}
+@media(max-width:600px){form .g,.facts{grid-template-columns:minmax(0,1fr)}.logo small{display:none}nav a{padding:10px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3 27 15 15 27 3 15Z" fill="#C9821F"/><path d="M15 9 21 15 15 21 9 15Z" fill="#F6F1E7"/></svg>Kanu <small>rencontres halal · Mali</small></div>
+  <nav id="nav" hidden>
+    <a href="#decouvrir">Découvrir</a>
+    <a href="#relations">Relations <span class="badge" id="nb"></span></a>
+    <a href="#profil">Mon profil</a>
+  </nav>
+</div><div class="strip"></div></header>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const VILLES=['Bamako','Kati','Koulikoro','Ségou','Sikasso','Koutiala','Kayes','Mopti','Sévaré','Djenné','Tombouctou','Gao','Kidal','San','Bougouni','Kita','Nioro du Sahel','Diaspora'];
+const ETHNIES=['Bambara','Malinké','Peul','Soninké','Songhaï','Dogon','Sénoufo','Minianka','Bobo','Bozo','Touareg','Maure','Khassonké','Autre'];
+const PRATIQUES=['Très pratiquant(e) – 5 prières','Pratiquant(e) régulier','En cheminement'];
+const STATUTS=['Célibataire','Divorcé(e)','Veuf / veuve'];
+const COLS=[['#1E2B5E','#C9821F'],['#3B2416','#E8D5B0'],['#0B4A3A','#E0A526'],['#5A1E2B','#F0D9B5'],['#2A2A3A','#C9821F'],['#4A3220','#F6F1E7']];
+// Profils d'exemple, entièrement fictifs
+const P=[
+ {id:1,n:'Aminata',s:'F',a:24,v:'Bamako',e:'Bambara',l:'Bambara, Français',pr:0,st:0,job:'Comptable',ed:'Licence en gestion',bio:"Je suis calme, attachée à ma famille et à ma foi. J'aime la cuisine et lire le Coran après Fajr.",ch:"Un homme sérieux, pieux, qui respecte ses parents et veut fonder un foyer.",poly:'Non',r:1,wali:'Son oncle'},
+ {id:2,n:'Fatoumata',s:'F',a:27,v:'Ségou',e:'Bozo',l:'Bambara, Bozo, Français',pr:1,st:0,job:'Enseignante',ed:'Master en lettres',bio:"Institutrice passionnée, j'aime le fleuve, les enfants et les longues discussions.",ch:"Quelqu'un de patient, honnête, qui prie et qui a un projet de vie clair.",poly:'À discuter',r:1,wali:'Son père'},
+ {id:3,n:'Kadidia',s:'F',a:22,v:'Sikasso',e:'Sénoufo',l:'Sénoufo, Bambara',pr:1,st:0,job:'Étudiante infirmière',ed:'En formation',bio:"Joyeuse et travailleuse. Je veux terminer mes études et servir ma communauté.",ch:"Un homme qui soutiendra mes études et craint Allah.",poly:'Non',r:0,wali:'Son frère aîné'},
+ {id:4,n:'Mariam',s:'F',a:31,v:'Kayes',e:'Soninké',l:'Soninké, Français, Anglais',pr:0,st:1,job:'Commerçante',ed:'BAC',bio:"Divorcée, une fille de 5 ans. Je tiens une boutique de tissus. Le sérieux avant tout.",ch:"Un homme mûr, qui accepte ma fille comme la sienne.",poly:'À discuter',r:1,wali:'Son père'},
+ {id:5,n:'Hawa',s:'F',a:26,v:'Mopti',e:'Peul',l:'Fulfuldé, Bambara, Français',pr:0,st:0,job:'Sage-femme',ed:'Diplôme d\'État',bio:"Je travaille au centre de santé. Discrète, j'aime la poésie peule et le thé entre amies.",ch:"Un mari bienveillant, pratiquant, qui prend ses responsabilités.",poly:'Non',r:0,wali:'Son père'},
+ {id:6,n:'Aïssata',s:'F',a:29,v:'Diaspora',e:'Malinké',l:'Malinké, Français',pr:1,st:0,job:'Ingénieure informatique (Paris)',ed:'Master',bio:"Je vis en France mais mon cœur est à Kita. Je souhaite rentrer m'installer au Mali.",ch:"Un homme ouvert, pratiquant, avec qui bâtir un projet entre deux pays.",poly:'Non',r:1,wali:'Son oncle paternel'},
+ {id:11,n:'Moussa',s:'H',a:30,v:'Bamako',e:'Bambara',l:'Bambara, Français',pr:0,st:0,job:'Pharmacien',ed:'Doctorat en pharmacie',bio:"Je prie à la mosquée de mon quartier, j'aime le football et le travail bien fait.",ch:"Une femme pieuse et souriante, avec qui construire un foyer apaisé.",poly:'Non',r:1},
+ {id:12,n:'Ibrahim',s:'H',a:34,v:'Gao',e:'Songhaï',l:'Songhaï, Français, Arabe',pr:0,st:0,job:'Professeur d\'arabe',ed:'Licence en études islamiques',bio:"Enseignant à la médersa, je m'intéresse à l'histoire de Gao et des Askia.",ch:"Une épouse qui aime apprendre et qui partage ma foi.",poly:'À discuter',r:1},
+ {id:13,n:'Seydou',s:'H',a:28,v:'Sikasso',e:'Minianka',l:'Minianka, Bambara',pr:1,st:0,job:'Agronome',ed:'Ingénieur agronome',bio:"Je développe une ferme de mangues et d'anacarde. Simple et honnête.",ch:"Une femme courageuse qui aime la vie simple.",poly:'Non',r:0},
+ {id:14,n:'Oumar',s:'H',a:38,v:'Kayes',e:'Khassonké',l:'Khassonké, Soninké, Français',pr:0,st:2,job:'Transporteur',ed:'BEPC',bio:"Veuf depuis trois ans, deux garçons. Je cherche à reconstruire un foyer dans la sunna.",ch:"Une femme douce, patiente avec les enfants.",poly:'Non',r:1},
+ {id:15,n:'Abdoulaye',s:'H',a:26,v:'Ségou',e:'Bambara',l:'Bambara, Français',pr:2,st:0,job:'Développeur web',ed:'Licence informatique',bio:"Je progresse dans ma pratique, j'apprends le Coran. J'aime la tech et les voyages.",ch:"Une femme qui m'aide à grandir dans la foi.",poly:'Non',r:0},
+ {id:16,n:'Hamadoun',s:'H',a:32,v:'Mopti',e:'Dogon',l:'Dogon, Peul, Français',pr:1,st:1,job:'Guide touristique',ed:'BAC',bio:"Je connais chaque falaise du pays dogon. Divorcé sans enfant.",ch:"Une femme sincère, qui aime la nature et la famille.",poly:'Non',r:1}
+];
+const KEY='kanu-v1';
+let S={me:null,liked:[],passed:[],matches:{},blocked:[],f:{v:'',e:'',pr:'',min:18,max:60},cur:null};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x)S={...S,...x}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const opts=(a,sel,blank)=>(blank?`<option value="">${blank}</option>`:'')+a.map((x,i)=>`<option value="${i}"${String(sel)===String(i)?' selected':''}>${esc(x)}</option>`).join('');
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)};
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+const col=id=>COLS[id%COLS.length];
+const byId=id=>id===0?S.me:P.find(p=>p.id===id);
+
+function cloth(id){
+  const [a,b]=col(id),k=id*7;
+  let sh='';
+  for(let r=0;r<4;r++)for(let c=0;c<6;c++){
+    const x=c*50+25,y=r*50+25,t=(r*3+c+k)%4;
+    sh+=t===0?`<path d="M${x-14} ${y}L${x} ${y-14}L${x+14} ${y}L${x} ${y+14}Z" fill="none" stroke="${b}" stroke-width="4"/>`
+       :t===1?`<circle cx="${x}" cy="${y}" r="5" fill="${b}"/><circle cx="${x}" cy="${y}" r="14" fill="none" stroke="${b}" stroke-width="2" stroke-dasharray="3 4"/>`
+       :t===2?`<path d="M${x-18} ${y-10}h36M${x-18} ${y}h36M${x-18} ${y+10}h36" stroke="${b}" stroke-width="3"/>`
+       :`<path d="M${x-15} ${y+12}L${x-5} ${y-12}L${x+5} ${y+12}L${x+15} ${y-12}" fill="none" stroke="${b}" stroke-width="3"/>`;
+  }
+  return `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="200" fill="${a}"/>${sh}<path d="M0 0H300M0 200H300" stroke="${b}" stroke-width="10"/></svg>`;
+}
+const av=p=>{const [a]=col(p.id||0);return `<span class="av" style="background:${a}">${p.photo?`<img alt="" src="${esc(p.photo)}">`:esc(p.n[0])}</span>`};
+
+/* ---------- Inscription ---------- */
+function vOnb(){
+  const m=S.me||{};
+  app.innerHTML=`<div class="onb">
+  <div class="intro">
+    <h1>Trouver son époux ou son épouse, dans le respect de la foi</h1>
+    <p>Kanu (« amour » en bambara) met en relation des musulmans et musulmanes du Mali et de la diaspora qui souhaitent se marier. Les photos restent voilées jusqu'à l'accord des deux personnes, et la famille garde sa place.</p>
+    <ul class="rules">
+      <li><b>Intention de mariage uniquement.</b> Pas de relations passagères.</li>
+      <li><b>Le wali est associé.</b> Pour les sœurs, le tuteur peut être mis en copie des échanges.</li>
+      <li><b>Pudeur et respect.</b> Langage correct, pas de photos inappropriées, pas de demande d'argent.</li>
+      <li><b>Signalement.</b> Tout comportement contraire à la charte peut être signalé et bloqué.</li>
+    </ul>
+  </div>
+  <form class="panel" id="fOnb" novalidate>
+    <h2 style="margin-bottom:14px">${S.me?'Modifier mon profil':'Créer mon profil'}</h2>
+    <div class="g">
+      <label>Prénom <span>*</span><input name="n" required maxlength="30" value="${esc(m.n)}" autocomplete="given-name"></label>
+      <label>Âge <span>*</span><input name="a" type="number" min="18" max="90" required value="${esc(m.a)}"></label>
+      <label>Je suis <span>*</span><select name="s" required><option value="">Choisir</option><option value="F"${m.s==='F'?' selected':''}>Une femme</option><option value="H"${m.s==='H'?' selected':''}>Un homme</option></select></label>
+      <label>Ville <span>*</span><select name="v" required>${opts(VILLES,VILLES.indexOf(m.v),'Choisir')}</select></label>
+      <label>Ethnie<select name="e">${opts(ETHNIES,ETHNIES.indexOf(m.e),'Non précisé')}</select></label>
+      <label>Langues parlées<input name="l" value="${esc(m.l||'Bambara, Français')}"></label>
+      <label>Pratique religieuse <span>*</span><select name="pr" required>${opts(PRATIQUES,m.pr??'','Choisir')}</select></label>
+      <label>Situation <span>*</span><select name="st" required>${opts(STATUTS,m.st??'','Choisir')}</select></label>
+      <label>Profession<input name="job" maxlength="60" value="${esc(m.job)}"></label>
+      <label>Ouverture à la polygamie<select name="poly">${['Non','À discuter','Oui'].map(x=>`<option${m.poly===x?' selected':''}>${x}</option>`).join('')}</select></label>
+      <label class="full">Quelques mots sur moi<textarea name="bio" maxlength="400">${esc(m.bio)}</textarea></label>
+      <label class="full">Ce que je recherche<textarea name="ch" maxlength="300">${esc(m.ch)}</textarea></label>
+      <div class="full wali" id="wbox"${m.s==='F'?'':' hidden'}>
+        <b>Mon wali (tuteur)</b> — sera mis en copie des échanges si vous le souhaitez.
+        <div class="g" style="margin-top:8px">
+          <label>Nom et lien<input name="wn" placeholder="ex. Mon père, Bakary" value="${esc(m.wn)}"></label>
+          <label>Téléphone<input name="wt" type="tel" placeholder="+223 …" value="${esc(m.wt)}"></label>
+        </div>
+      </div>
+      <label class="full">Photo (visible seulement après accord mutuel)<input type="file" name="ph" accept="image/png,image/jpeg,image/webp"></label>
+      <label class="check full"><input type="checkbox" name="ok"${S.me?' checked':''}> J'ai 18 ans ou plus, je suis musulman(e), je cherche le mariage et j'accepte la charte.</label>
+    </div>
+    <p class="err" id="err"></p>
+    <button class="pri" type="submit">${S.me?'Enregistrer':'Commencer'}</button>
+  </form></div>`;
+  const f=$('#fOnb');
+  f.s.onchange=()=>$('#wbox').hidden=f.s.value!=='F';
+  f.onsubmit=async ev=>{
+    ev.preventDefault();
+    const d=Object.fromEntries(new FormData(f));
+    const a=+d.a;
+    if(!d.n.trim()||!d.s||d.v===''||d.pr===''||d.st===''){$('#err').textContent='Merci de remplir les champs marqués *.';return}
+    if(!(a>=18&&a<=90)){$('#err').textContent='Il faut avoir au moins 18 ans.';return}
+    if(!f.ok.checked){$('#err').textContent='Merci d\'accepter la charte.';return}
+    let photo=S.me?.photo||'';
+    const file=f.ph.files[0];
+    if(file){if(file.size>3e6){$('#err').textContent='Photo trop lourde (3 Mo maximum).';return}
+      photo=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file)})}
+    const first=!S.me;
+    S.me={id:0,n:d.n.trim(),a,s:d.s,v:VILLES[d.v],e:d.e===''?'':ETHNIES[d.e],l:d.l,pr:+d.pr,st:+d.st,job:d.job,poly:d.poly,bio:d.bio,ch:d.ch,wn:d.wn||'',wt:d.wt||'',photo,wcc:S.me?.wcc??d.s==='F'};
+    save();toast(first?'Bienvenue sur Kanu':'Profil enregistré');
+    location.hash=first?'decouvrir':'profil';route();
+  };
+}
+
+/* ---------- Découvrir ---------- */
+const pool=()=>P.filter(p=>p.s!==S.me.s&&!S.liked.includes(p.id)&&!S.passed.includes(p.id)&&!S.blocked.includes(p.id)
+  &&(S.f.v===''||p.v===VILLES[S.f.v])&&(S.f.e===''||p.e===ETHNIES[S.f.e])&&(S.f.pr===''||p.pr===+S.f.pr)&&p.a>=S.f.min&&p.a<=S.f.max);
+function card(p,actions){
+  return `<article class="pcard in">
+    <div class="cloth">${cloth(p.id)}<span class="ini">${esc(p.n[0])}</span><span class="veil">Photo voilée jusqu'à l'accord mutuel</span></div>
+    <div class="pbody">
+      <h2>${esc(p.n)} <small>· ${p.a} ans · ${esc(p.v)}</small></h2>
+      <div style="margin-top:10px">${[p.e,PRATIQUES[p.pr],STATUTS[p.st]].filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
+      <p>${esc(p.bio)}</p>
+      <div class="facts">
+        <div><b>Profession</b>${esc(p.job||'—')}</div><div><b>Études</b>${esc(p.ed||'—')}</div>
+        <div><b>Langues</b>${esc(p.l)}</div><div><b>Polygamie</b>${esc(p.poly)}</div>
+        <div style="grid-column:1/-1"><b>${p.s==='F'?'Elle recherche':'Il recherche'}</b>${esc(p.ch||'—')}</div>
+      </div>
+      ${actions}
+    </div></article>`;
+}
+function vDisc(){
+  const f=S.f,list=pool(),p=list[0];
+  app.innerHTML=`<div class="disc">
+    <aside class="panel filters">
+      <h3>Filtres</h3>
+      <label>Ville<select id="fv">${opts(VILLES,f.v,'Toutes')}</select></label>
+      <label>Ethnie<select id="fe">${opts(ETHNIES,f.e,'Toutes')}</select></label>
+      <label>Pratique<select id="fp">${opts(PRATIQUES,f.pr,'Toutes')}</select></label>
+      <label>Âge : de <input id="fmin" type="number" min="18" max="90" value="${f.min}"></label>
+      <label>à <input id="fmax" type="number" min="18" max="90" value="${f.max}"></label>
+      <p class="sample">${list.length} profil${list.length>1?'s':''} correspond${list.length>1?'ent':''}</p>
+    </aside>
+    <section>${p?card(p,`<div class="acts">
+        <button class="ghost" id="bPass">Passer</button>
+        <button class="ok" id="bLike">Manifester un intérêt sérieux</button>
+      </div><button class="link" id="bRep">Signaler ce profil</button>`)
+      :`<div class="panel empty"><h2>Plus de profils pour l'instant</h2><p>Élargissez vos filtres, ou revenez plus tard inch'Allah.</p>${S.passed.length?'<button class="pri" id="bReset">Revoir les profils passés</button>':''}</div>`}
+      <p class="sample">Profils d'exemple, fictifs, pour la démonstration.</p>
+    </section></div>`;
+  const upd=()=>{S.f={v:$('#fv').value,e:$('#fe').value,pr:$('#fp').value,min:+$('#fmin').value||18,max:+$('#fmax').value||90};save();vDisc()};
+  ['#fv','#fe','#fp','#fmin','#fmax'].forEach(s=>$(s).onchange=upd);
+  if(!p){const r=$('#bReset');if(r)r.onclick=()=>{S.passed=[];save();vDisc()};return}
+  $('#bPass').onclick=()=>{S.passed.push(p.id);save();vDisc()};
+  $('#bLike').onclick=()=>{S.liked.push(p.id);
+    if(p.r){S.matches[p.id]=[{f:'sys',t:`Vous et ${p.n} avez manifesté un intérêt mutuel. Les photos sont maintenant visibles. Restez dans le respect de la charte.`,h:now()}];save();
+      dialog(`<h2>Intérêt mutuel !</h2><p>${esc(p.n)} a aussi manifesté un intérêt pour vous. Vous pouvez échanger${(S.me.s==='F'||p.s==='F')?', le wali peut être mis en copie':''}.</p><div class="acts"><button class="ghost" data-x>Continuer</button><button class="ok" id="goChat">Écrire un message</button></div>`,()=>{$('#goChat').onclick=()=>{$('#dlg').close();S.cur=p.id;save();location.hash='relations'}});
+    }else{save();toast('Intérêt envoyé. Vous serez averti(e) en cas de réponse.')}
+    vDisc();badge()};
+  $('#bRep').onclick=()=>report(p.id,vDisc);
+}
+
+/* ---------- Relations ---------- */
+const REPLIES=[
+ [/famille|parents|père|mère/i,"Ma famille est très importante pour moi. Mes parents souhaiteraient vous rencontrer si les choses avancent."],
+ [/pri[eè]re|coran|mosqu|foi|din/i,"Alhamdulillah, je fais de mon mieux pour garder mes prières à l'heure. Et vous, comment vivez-vous votre foi ?"],
+ [/enfant/i,"Inch'Allah, je souhaite avoir des enfants et les éduquer dans la religion et le respect."],
+ [/travail|métier|emploi|projet/i,"Je suis satisfait(e) de mon travail, mais j'ai des projets. Quels sont les vôtres pour les années à venir ?"],
+ [/wali|tuteur|rencontr/i,"C'est une bonne idée. Nous pouvons organiser une rencontre en présence de la famille, inch'Allah."],
+ [/./,"Wa alaykum salam. Merci pour votre message, je suis contente/content d'échanger avec vous. Parlez-moi un peu de vous ?"]];
+function vRel(){
+  const ids=Object.keys(S.matches).map(Number).filter(id=>!S.blocked.includes(id));
+  const waiting=S.liked.filter(id=>!S.matches[id]&&!S.blocked.includes(id)).map(byId);
+  if(!ids.length){app.innerHTML=`<div class="panel empty"><h2>Aucune relation pour le moment</h2><p>Quand l'intérêt est réciproque, la discussion s'ouvre ici.</p>${waiting.length?`<p class="sample">En attente de réponse : ${waiting.map(p=>esc(p.n)).join(', ')}</p>`:''}<a class="pri" href="#decouvrir" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;text-decoration:none">Découvrir des profils</a></div>`;return}
+  if(!ids.includes(S.cur))S.cur=ids[0];
+  const p=byId(S.cur),ms=S.matches[p.id],woman=S.me.s==='F'?S.me:p.s==='F'?p:null;
+  const wname=S.me.s==='F'?(S.me.wn||'votre wali'):`${p.wali} de ${p.n}`;
+  app.innerHTML=`<div class="rel">
+    <div class="mlist">${ids.map(id=>{const q=byId(id),l=S.matches[id].at(-1);return `<button class="mitem" data-id="${id}" aria-current="${id===p.id}">${av({...q,photo:''})}<span>${esc(q.n)}, ${q.a} ans<small>${esc(l?.t||'')}</small></span></button>`}).join('')}
+    ${waiting.length?`<p class="sample">En attente : ${waiting.map(q=>esc(q.n)).join(', ')}</p>`:''}</div>
+    <section class="chat">
+      <div class="chead">${av(p)}<div class="who"><b>${esc(p.n)}</b>, ${p.a} ans · ${esc(p.v)}<br><small class="sample">${esc(p.job)}</small></div>
+        <button class="ghost" id="bProf">Profil</button><button class="link" id="bBlk">Bloquer / signaler</button></div>
+      ${woman?`<div class="wbar"><label class="check"><input type="checkbox" id="wcc"${S.me.wcc?' checked':''}> Wali en copie des échanges (${esc(wname)})</label></div>`:''}
+      <div class="msgs" id="msgs" aria-live="polite">${ms.map(m=>`<div class="m ${m.f}">${esc(m.t)}${m.f!=='sys'?`<time>${esc(m.h)}</time>`:''}</div>`).join('')}</div>
+      <div class="quick">${['As-salamu alaykum','Parlez-moi de votre famille','Comment vivez-vous votre foi ?','Quel est votre projet de vie ?','Organiser une rencontre avec le wali'].map(q=>`<button data-q>${q}</button>`).join('')}</div>
+      <form class="compose" id="fMsg"><input id="txt" maxlength="500" placeholder="Votre message, dans le respect…" aria-label="Message" autocomplete="off"><button class="pri">Envoyer</button></form>
+    </section></div>`;
+  const box=$('#msgs');box.scrollTop=box.scrollHeight;
+  app.querySelectorAll('.mitem').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.id;save();vRel()});
+  app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('#txt').value=b.textContent;$('#txt').focus()});
+  const w=$('#wcc');if(w)w.onchange=()=>{S.me.wcc=w.checked;ms.push({f:'sys',t:w.checked?'Le wali a été mis en copie de la discussion.':'Le wali n\'est plus en copie.',h:now()});save();vRel()};
+  $('#bProf').onclick=()=>dialog(card(p,'<div class="acts"><button class="ghost" data-x>Fermer</button></div>').replace('pcard in','pcard'));
+  $('#bBlk').onclick=()=>report(p.id,vRel);
+  $('#fMsg').onsubmit=e=>{e.preventDefault();const t=$('#txt').value.trim();if(!t)return;
+    if(/(argent|transfert|orange money|western|envoie.*(fcfa|cfa))/i.test(t)){toast('Les demandes d\'argent sont interdites par la charte.');return}
+    ms.push({f:'me',t,h:now()});save();vRel();
+    const id=p.id;setTimeout(()=>{const r=REPLIES.find(([re])=>re.test(t))[1];S.matches[id]?.push({f:'them',t:r,h:now()});save();if(location.hash==='#relations'&&S.cur===id)vRel()},1400)};
+}
+
+/* ---------- Profil ---------- */
+function vProf(){
+  const m=S.me;
+  app.innerHTML=`<div class="disc"><aside class="panel"><h3>Ma visibilité</h3><p>Votre photo n'est montrée qu'aux personnes avec qui l'intérêt est mutuel.</p>
+    <p><b>${S.liked.length}</b> intérêt(s) envoyé(s)<br><b>${Object.keys(S.matches).length}</b> relation(s)<br><b>${S.blocked.length}</b> profil(s) bloqué(s)</p>
+    <button class="ghost" id="bOut" style="width:100%">Supprimer mon compte</button></aside>
+    <section>${card({...m,ed:m.ed||'—'},'<div class="acts"><button class="pri" id="bEdit">Modifier mon profil</button></div>').replace(/<span class="ini">.*?<\/span><span class="veil">.*?<\/span>/,m.photo?`<img alt="Ma photo" src="${esc(m.photo)}"><span class="veil">Visible après accord mutuel</span>`:`<span class="ini">${esc(m.n[0])}</span>`)}</section></div>`;
+  $('#bEdit').onclick=()=>{location.hash='modifier'};
+  $('#bOut').onclick=()=>dialog(`<h2>Supprimer le compte ?</h2><p>Votre profil, vos relations et vos messages seront effacés de cet appareil.</p><div class="acts"><button class="ghost" data-x>Annuler</button><button class="pri" id="bDel" style="background:var(--rouge)">Supprimer</button></div>`,()=>{$('#bDel').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.hash='';location.reload()}});
+}
+
+/* ---------- Commun ---------- */
+function dialog(html,after){const d=$('#dlg');d.innerHTML=html;d.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>d.close());d.showModal();after&&after()}
+function report(id,back){
+  dialog(`<h2>Signaler / bloquer</h2><p>Ce profil ne vous sera plus montré et ne pourra plus vous écrire.</p>
+  <label>Motif<select id="rm"><option>Comportement irrespectueux</option><option>Demande d'argent</option><option>Faux profil</option><option>Pas d'intention de mariage</option><option>Autre</option></select></label>
+  <div class="acts"><button class="ghost" data-x>Annuler</button><button class="pri" id="bR" style="background:var(--rouge)">Bloquer et signaler</button></div>`,()=>{
+    $('#bR').onclick=()=>{S.blocked.push(id);delete S.matches[id];save();$('#dlg').close();toast('Merci, le profil a été bloqué et signalé.');badge();back()}});
+}
+function badge(){const n=Object.keys(S.matches).filter(id=>!S.blocked.includes(+id)).length;$('#nb').textContent=n||'';$('#nb').hidden=!n}
+function route(){
+  const h=location.hash.slice(1);
+  $('#nav').hidden=!S.me;
+  if(!S.me||h==='modifier'){vOnb();return}
+  const v={decouvrir:vDisc,relations:vRel,profil:vProf}[h]||vDisc;
+  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+(v===vDisc?'decouvrir':h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  v();badge();window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
