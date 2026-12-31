@@ -9,7 +9,7 @@
 <style>
 /* VOICE: chaleureux, digne, sérieux — on vient ici pour le mariage (nikah), pas pour jouer.
    IDEA: le bogolan, tissu de boue malien : chaque profil est un pan de tissu peint.
-   PICTURE: la carte-profil elle-même, motif bogolan généré, photo voilée jusqu'à l'accord mutuel.
+   PICTURE: la carte-profil elle-même, photo ou motif bogolan généré.
    COLOUR and TYPE: indigo profond dominant, ocre de terre en soutien, vert du drapeau pour « oui » ; Sora + Nunito Sans.
    LAYOUT: barre d'onglets fixe, une carte à la fois, colonne calme ; liste + discussion côte à côte au-dessus de 860px. */
 :root{color-scheme:light dark;--bg:light-dark(#F6F1E7,#12131C);--card:light-dark(#FFFFFF,#1C1E2B);--ink:light-dark(#1B1A22,#EEEAE0);--soft:light-dark(#6A6458,#A9A49A);--ind:light-dark(#1E2B5E,#8FA3EA);--indf:#1E2B5E;--ocre:#C9821F;--ocre2:light-dark(#F3E2C4,#3A2C17);--vert:light-dark(#0B7A38,#4CC27E);--rouge:light-dark(#B3261E,#F08A82);--line:light-dark(#E2D9C8,#2E3142)}
@@ -63,7 +63,6 @@ textarea{min-height:84px;resize:vertical}
 .cloth svg{position:absolute;inset:0;width:100%;height:100%}
 .cloth .ini{position:relative;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;font:700 44px Sora,sans-serif;background:#F6F1E7;color:#1E2B5E;box-shadow:0 0 0 6px rgba(246,241,231,.35)}
 .cloth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.veil{position:absolute;left:12px;bottom:12px;background:rgba(15,18,40,.78);color:#F6F1E7;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px}
 .pbody{padding:18px 20px 20px}
 .pbody h2 small{font:600 18px 'Nunito Sans';color:var(--soft)}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin:12px 0;font-size:15px}
@@ -91,6 +90,14 @@ textarea{min-height:84px;resize:vertical}
 .m time{display:block;font-size:13px;opacity:.7}
 .compose{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
 .compose input{margin:0}
+.mic{background:var(--ocre);color:#1B1A22;padding:0;width:44px;flex:none;display:grid;place-items:center}
+.mic svg{width:20px;height:20px}
+.recbar{display:flex;gap:10px;align-items:center;padding:10px;border-top:1px solid var(--line);background:var(--ocre2)}
+.recbar .dot{width:12px;height:12px;border-radius:50%;background:var(--rouge);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.recbar .dot{animation:none}}
+.recbar b{margin-inline-end:auto;font-variant-numeric:tabular-nums}
+.m audio{display:block;width:240px;max-width:100%;height:40px}
+.m .vl{font-size:13px;opacity:.8}
 .quick{display:flex;gap:6px;padding:8px 10px 0;overflow-x:auto}
 .quick button{flex:none;min-height:36px;padding:0 12px;font-size:14px;font-weight:600;background:var(--ocre2)}
 /* modal */
@@ -99,7 +106,7 @@ dialog::backdrop{background:rgba(10,12,30,.55)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--indf);color:#F6F1E7;padding:12px 20px;border-radius:99px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 @media(max-width:860px){.onb,.disc,.rel{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.rel .mlist{grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);overflow-x:auto}}
-@media(max-width:600px){form .g,.facts{grid-template-columns:minmax(0,1fr)}.logo small{display:none}nav a{padding:10px}}
+@media(max-width:600px){.compose .pri{padding:0 14px}form .g,.facts{grid-template-columns:minmax(0,1fr)}.logo small{display:none}nav a{padding:10px}}
 </style>
 </head>
 <body>
@@ -140,7 +147,8 @@ const P=[
 const KEY='kanu-v1';
 let S={me:null,liked:[],passed:[],matches:{},blocked:[],f:{v:'',e:'',pr:'',min:18,max:60},cur:null};
 try{const x=JSON.parse(localStorage.getItem(KEY));if(x)S={...S,...x}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let rec=null;const MAXREC=60;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 const app=$('#app');
@@ -170,7 +178,7 @@ function vOnb(){
   app.innerHTML=`<div class="onb">
   <div class="intro">
     <h1>Trouver son époux ou son épouse, dans le respect de la foi</h1>
-    <p>Kanu (« amour » en bambara) met en relation des musulmans et musulmanes du Mali et de la diaspora qui souhaitent se marier. Les photos restent voilées jusqu'à l'accord des deux personnes, et la famille garde sa place.</p>
+    <p>Kanu (« amour » en bambara) met en relation des musulmans et musulmanes du Mali et de la diaspora qui souhaitent se marier. La famille garde sa place, et l'on peut échanger par écrit ou par message vocal.</p>
     <ul class="rules">
       <li><b>Intention de mariage uniquement.</b> Pas de relations passagères.</li>
       <li><b>Le wali est associé.</b> Pour les sœurs, le tuteur peut être mis en copie des échanges.</li>
@@ -200,7 +208,7 @@ function vOnb(){
           <label>Téléphone<input name="wt" type="tel" placeholder="+223 …" value="${esc(m.wt)}"></label>
         </div>
       </div>
-      <label class="full">Photo (visible seulement après accord mutuel)<input type="file" name="ph" accept="image/png,image/jpeg,image/webp"></label>
+      <label class="full">Photo de profil<input type="file" name="ph" accept="image/png,image/jpeg,image/webp"></label>
       <label class="check full"><input type="checkbox" name="ok"${S.me?' checked':''}> J'ai 18 ans ou plus, je suis musulman(e), je cherche le mariage et j'accepte la charte.</label>
     </div>
     <p class="err" id="err"></p>
@@ -231,7 +239,7 @@ const pool=()=>P.filter(p=>p.s!==S.me.s&&!S.liked.includes(p.id)&&!S.passed.incl
   &&(S.f.v===''||p.v===VILLES[S.f.v])&&(S.f.e===''||p.e===ETHNIES[S.f.e])&&(S.f.pr===''||p.pr===+S.f.pr)&&p.a>=S.f.min&&p.a<=S.f.max);
 function card(p,actions){
   return `<article class="pcard in">
-    <div class="cloth">${cloth(p.id)}<span class="ini">${esc(p.n[0])}</span><span class="veil">Photo voilée jusqu'à l'accord mutuel</span></div>
+    <div class="cloth">${cloth(p.id)}${p.photo?`<img alt="Photo de ${esc(p.n)}" src="${esc(p.photo)}">`:`<span class="ini">${esc(p.n[0])}</span>`}</div>
     <div class="pbody">
       <h2>${esc(p.n)} <small>· ${p.a} ans · ${esc(p.v)}</small></h2>
       <div style="margin-top:10px">${[p.e,PRATIQUES[p.pr],STATUTS[p.st]].filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
@@ -268,7 +276,7 @@ function vDisc(){
   if(!p){const r=$('#bReset');if(r)r.onclick=()=>{S.passed=[];save();vDisc()};return}
   $('#bPass').onclick=()=>{S.passed.push(p.id);save();vDisc()};
   $('#bLike').onclick=()=>{S.liked.push(p.id);
-    if(p.r){S.matches[p.id]=[{f:'sys',t:`Vous et ${p.n} avez manifesté un intérêt mutuel. Les photos sont maintenant visibles. Restez dans le respect de la charte.`,h:now()}];save();
+    if(p.r){S.matches[p.id]=[{f:'sys',t:`Vous et ${p.n} avez manifesté un intérêt mutuel. Vous pouvez échanger par écrit ou par message vocal. Restez dans le respect de la charte.`,h:now()}];save();
       dialog(`<h2>Intérêt mutuel !</h2><p>${esc(p.n)} a aussi manifesté un intérêt pour vous. Vous pouvez échanger${(S.me.s==='F'||p.s==='F')?', le wali peut être mis en copie':''}.</p><div class="acts"><button class="ghost" data-x>Continuer</button><button class="ok" id="goChat">Écrire un message</button></div>`,()=>{$('#goChat').onclick=()=>{$('#dlg').close();S.cur=p.id;save();location.hash='relations'}});
     }else{save();toast('Intérêt envoyé. Vous serez averti(e) en cas de réponse.')}
     vDisc();badge()};
@@ -282,6 +290,7 @@ const REPLIES=[
  [/enfant/i,"Inch'Allah, je souhaite avoir des enfants et les éduquer dans la religion et le respect."],
  [/travail|métier|emploi|projet/i,"Je suis satisfait(e) de mon travail, mais j'ai des projets. Quels sont les vôtres pour les années à venir ?"],
  [/wali|tuteur|rencontr/i,"C'est une bonne idée. Nous pouvons organiser une rencontre en présence de la famille, inch'Allah."],
+ [/^vocal$/,"Merci pour votre message vocal, ça fait plaisir d'entendre votre voix. Je vous réponds par écrit pour l'instant."],
  [/./,"Wa alaykum salam. Merci pour votre message, je suis contente/content d'échanger avec vous. Parlez-moi un peu de vous ?"]];
 function vRel(){
   const ids=Object.keys(S.matches).map(Number).filter(id=>!S.blocked.includes(id));
@@ -291,15 +300,19 @@ function vRel(){
   const p=byId(S.cur),ms=S.matches[p.id],woman=S.me.s==='F'?S.me:p.s==='F'?p:null;
   const wname=S.me.s==='F'?(S.me.wn||'votre wali'):`${p.wali} de ${p.n}`;
   app.innerHTML=`<div class="rel">
-    <div class="mlist">${ids.map(id=>{const q=byId(id),l=S.matches[id].at(-1);return `<button class="mitem" data-id="${id}" aria-current="${id===p.id}">${av({...q,photo:''})}<span>${esc(q.n)}, ${q.a} ans<small>${esc(l?.t||'')}</small></span></button>`}).join('')}
+    <div class="mlist">${ids.map(id=>{const q=byId(id),l=S.matches[id].at(-1);return `<button class="mitem" data-id="${id}" aria-current="${id===p.id}">${av({...q,photo:''})}<span>${esc(q.n)}, ${q.a} ans<small>${l?.au?'Message vocal':esc(l?.t||'')}</small></span></button>`}).join('')}
     ${waiting.length?`<p class="sample">En attente : ${waiting.map(q=>esc(q.n)).join(', ')}</p>`:''}</div>
     <section class="chat">
       <div class="chead">${av(p)}<div class="who"><b>${esc(p.n)}</b>, ${p.a} ans · ${esc(p.v)}<br><small class="sample">${esc(p.job)}</small></div>
         <button class="ghost" id="bProf">Profil</button><button class="link" id="bBlk">Bloquer / signaler</button></div>
       ${woman?`<div class="wbar"><label class="check"><input type="checkbox" id="wcc"${S.me.wcc?' checked':''}> Wali en copie des échanges (${esc(wname)})</label></div>`:''}
-      <div class="msgs" id="msgs" aria-live="polite">${ms.map(m=>`<div class="m ${m.f}">${esc(m.t)}${m.f!=='sys'?`<time>${esc(m.h)}</time>`:''}</div>`).join('')}</div>
+      <div class="msgs" id="msgs" aria-live="polite">${ms.map(m=>`<div class="m ${m.f}">${m.au?`<span class="vl">Message vocal · ${m.d}s</span><audio controls preload="metadata" src="${esc(m.au)}"></audio>`:esc(m.t)}${m.f!=='sys'?`<time>${esc(m.h)}</time>`:''}</div>`).join('')}</div>
       <div class="quick">${['As-salamu alaykum','Parlez-moi de votre famille','Comment vivez-vous votre foi ?','Quel est votre projet de vie ?','Organiser une rencontre avec le wali'].map(q=>`<button data-q>${q}</button>`).join('')}</div>
-      <form class="compose" id="fMsg"><input id="txt" maxlength="500" placeholder="Votre message, dans le respect…" aria-label="Message" autocomplete="off"><button class="pri">Envoyer</button></form>
+      ${rec?`<div class="recbar" role="status"><span class="dot"></span><b id="rt">Vocal · 0s</b><button type="button" class="ghost" id="rCancel">Annuler</button><button type="button" class="ok" id="rStop">Envoyer</button></div>`
+      :`<form class="compose" id="fMsg"><input id="txt" maxlength="500" placeholder="Votre message, dans le respect…" aria-label="Message" autocomplete="off">
+        <button type="button" class="mic" id="bMic" aria-label="Enregistrer un message vocal" title="Message vocal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <button class="pri">Envoyer</button></form>
+      <input type="file" id="aFile" accept="audio/*" hidden>`}
     </section></div>`;
   const box=$('#msgs');box.scrollTop=box.scrollHeight;
   app.querySelectorAll('.mitem').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.id;save();vRel()});
@@ -307,19 +320,43 @@ function vRel(){
   const w=$('#wcc');if(w)w.onchange=()=>{S.me.wcc=w.checked;ms.push({f:'sys',t:w.checked?'Le wali a été mis en copie de la discussion.':'Le wali n\'est plus en copie.',h:now()});save();vRel()};
   $('#bProf').onclick=()=>dialog(card(p,'<div class="acts"><button class="ghost" data-x>Fermer</button></div>').replace('pcard in','pcard'));
   $('#bBlk').onclick=()=>report(p.id,vRel);
+  const reply=(id,t)=>setTimeout(()=>{const r=REPLIES.find(([re])=>re.test(t))[1];S.matches[id]?.push({f:'them',t:r,h:now()});save();if(location.hash==='#relations'&&S.cur===id&&!rec)vRel()},1400);
+  const sendAudio=(au,d)=>{ms.push({f:'me',au,d,h:now()});if(!save()){ms.pop();toast('Mémoire pleine : message vocal trop long.');return}vRel();reply(p.id,'vocal')};
+  const toData=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});
+  if(rec){
+    const t0=rec.t0;rec.iv=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);const e=$('#rt');if(e)e.textContent='Vocal · '+s+'s';if(s>=MAXREC)rec.mr.stop()},250);
+    $('#rStop').onclick=()=>rec.mr.stop();
+    $('#rCancel').onclick=()=>{rec.cancel=true;rec.mr.stop()};
+    rec.done=async(blob,d,cancel)=>{if(cancel||d<1){if(location.hash==='#relations')vRel();if(!cancel)toast('Message trop court.');return}vRel();sendAudio(await toData(blob),d)};
+    return;
+  }
+  $('#bMic').onclick=async()=>{
+    let st;
+    try{st=await navigator.mediaDevices.getUserMedia({audio:true})}
+    catch(e){toast('Micro indisponible : choisissez un fichier audio.');$('#aFile').click();return}
+    let mr;try{mr=new MediaRecorder(st,{audioBitsPerSecond:24000})}catch(e){mr=new MediaRecorder(st)}
+    const chunks=[];rec={mr,t0:Date.now()};
+    mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+    mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());const r=rec;clearInterval(r.iv);rec=null;
+      r.done(new Blob(chunks,{type:mr.mimeType||'audio/webm'}),Math.round((Date.now()-r.t0)/1000),r.cancel)};
+    mr.start();vRel();
+  };
+  $('#aFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+    if(f.size>1.5e6){toast('Fichier trop lourd (1,5 Mo maximum).');return}
+    const au=await toData(f);const d=await new Promise(r=>{const a=new Audio();a.onloadedmetadata=()=>r(Math.round(a.duration)||0);a.onerror=()=>r(0);a.src=au});
+    sendAudio(au,d)};
   $('#fMsg').onsubmit=e=>{e.preventDefault();const t=$('#txt').value.trim();if(!t)return;
     if(/(argent|transfert|orange money|western|envoie.*(fcfa|cfa))/i.test(t)){toast('Les demandes d\'argent sont interdites par la charte.');return}
-    ms.push({f:'me',t,h:now()});save();vRel();
-    const id=p.id;setTimeout(()=>{const r=REPLIES.find(([re])=>re.test(t))[1];S.matches[id]?.push({f:'them',t:r,h:now()});save();if(location.hash==='#relations'&&S.cur===id)vRel()},1400)};
+    ms.push({f:'me',t,h:now()});save();vRel();reply(p.id,t)};
 }
 
 /* ---------- Profil ---------- */
 function vProf(){
   const m=S.me;
-  app.innerHTML=`<div class="disc"><aside class="panel"><h3>Ma visibilité</h3><p>Votre photo n'est montrée qu'aux personnes avec qui l'intérêt est mutuel.</p>
+  app.innerHTML=`<div class="disc"><aside class="panel"><h3>Mon activité</h3>
     <p><b>${S.liked.length}</b> intérêt(s) envoyé(s)<br><b>${Object.keys(S.matches).length}</b> relation(s)<br><b>${S.blocked.length}</b> profil(s) bloqué(s)</p>
     <button class="ghost" id="bOut" style="width:100%">Supprimer mon compte</button></aside>
-    <section>${card({...m,ed:m.ed||'—'},'<div class="acts"><button class="pri" id="bEdit">Modifier mon profil</button></div>').replace(/<span class="ini">.*?<\/span><span class="veil">.*?<\/span>/,m.photo?`<img alt="Ma photo" src="${esc(m.photo)}"><span class="veil">Visible après accord mutuel</span>`:`<span class="ini">${esc(m.n[0])}</span>`)}</section></div>`;
+    <section>${card({...m,ed:m.ed||'—'},'<div class="acts"><button class="pri" id="bEdit">Modifier mon profil</button></div>')}</section></div>`;
   $('#bEdit').onclick=()=>{location.hash='modifier'};
   $('#bOut').onclick=()=>dialog(`<h2>Supprimer le compte ?</h2><p>Votre profil, vos relations et vos messages seront effacés de cet appareil.</p><div class="acts"><button class="ghost" data-x>Annuler</button><button class="pri" id="bDel" style="background:var(--rouge)">Supprimer</button></div>`,()=>{$('#bDel').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.hash='';location.reload()}});
 }
@@ -334,6 +371,7 @@ function report(id,back){
 }
 function badge(){const n=Object.keys(S.matches).filter(id=>!S.blocked.includes(+id)).length;$('#nb').textContent=n||'';$('#nb').hidden=!n}
 function route(){
+  if(rec){rec.cancel=true;rec.mr.stop()}
   const h=location.hash.slice(1);
   $('#nav').hidden=!S.me;
   if(!S.me||h==='modifier'){vOnb();return}
