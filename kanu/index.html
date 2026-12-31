@@ -48,7 +48,6 @@ textarea{min-height:84px;resize:vertical}
 .full{grid-column:1/-1}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:600}
 .check input{width:22px;min-height:22px;height:22px;margin-top:2px;flex:none}
-.wali{border-left:4px solid var(--ocre);padding:10px 14px;background:var(--ocre2);border-radius:8px}
 .err{color:var(--rouge);font-weight:700;min-height:1.5em}
 .pri{background:var(--ind);color:var(--bg)}.ok{background:var(--vert);color:#fff}.ghost{background:transparent;border:1.5px solid var(--line)}
 :root[data-theme=dark] .ok,.ok{color:light-dark(#fff,#0B1A10)}
@@ -82,7 +81,6 @@ textarea{min-height:84px;resize:vertical}
 .chat{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .chead{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .chead .who{margin-inline-end:auto}
-.wbar{background:var(--ocre2);font-size:14px;padding:8px 16px}
 .msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;max-height:56vh;min-height:300px}
 .m{max-width:78%;padding:8px 12px;border-radius:16px;background:var(--bg);overflow-wrap:anywhere}
 .m.me{align-self:flex-end;background:var(--ind);color:var(--bg)}
@@ -131,12 +129,12 @@ const STATUTS=['Célibataire','Divorcé(e)','Veuf / veuve'];
 const COLS=[['#1E2B5E','#C9821F'],['#3B2416','#E8D5B0'],['#0B4A3A','#E0A526'],['#5A1E2B','#F0D9B5'],['#2A2A3A','#C9821F'],['#4A3220','#F6F1E7']];
 // Profils d'exemple, entièrement fictifs
 const P=[
- {id:1,n:'Aminata',s:'F',a:24,v:'Bamako',e:'Bambara',l:'Bambara, Français',pr:0,st:0,job:'Comptable',ed:'Licence en gestion',bio:"Je suis calme, attachée à ma famille et à ma foi. J'aime la cuisine et lire le Coran après Fajr.",ch:"Un homme sérieux, pieux, qui respecte ses parents et veut fonder un foyer.",poly:'Non',r:1,wali:'Son oncle'},
- {id:2,n:'Fatoumata',s:'F',a:27,v:'Ségou',e:'Bozo',l:'Bambara, Bozo, Français',pr:1,st:0,job:'Enseignante',ed:'Master en lettres',bio:"Institutrice passionnée, j'aime le fleuve, les enfants et les longues discussions.",ch:"Quelqu'un de patient, honnête, qui prie et qui a un projet de vie clair.",poly:'À discuter',r:1,wali:'Son père'},
- {id:3,n:'Kadidia',s:'F',a:22,v:'Sikasso',e:'Sénoufo',l:'Sénoufo, Bambara',pr:1,st:0,job:'Étudiante infirmière',ed:'En formation',bio:"Joyeuse et travailleuse. Je veux terminer mes études et servir ma communauté.",ch:"Un homme qui soutiendra mes études et craint Allah.",poly:'Non',r:0,wali:'Son frère aîné'},
- {id:4,n:'Mariam',s:'F',a:31,v:'Kayes',e:'Soninké',l:'Soninké, Français, Anglais',pr:0,st:1,job:'Commerçante',ed:'BAC',bio:"Divorcée, une fille de 5 ans. Je tiens une boutique de tissus. Le sérieux avant tout.",ch:"Un homme mûr, qui accepte ma fille comme la sienne.",poly:'À discuter',r:1,wali:'Son père'},
- {id:5,n:'Hawa',s:'F',a:26,v:'Mopti',e:'Peul',l:'Fulfuldé, Bambara, Français',pr:0,st:0,job:'Sage-femme',ed:'Diplôme d\'État',bio:"Je travaille au centre de santé. Discrète, j'aime la poésie peule et le thé entre amies.",ch:"Un mari bienveillant, pratiquant, qui prend ses responsabilités.",poly:'Non',r:0,wali:'Son père'},
- {id:6,n:'Aïssata',s:'F',a:29,v:'Diaspora',e:'Malinké',l:'Malinké, Français',pr:1,st:0,job:'Ingénieure informatique (Paris)',ed:'Master',bio:"Je vis en France mais mon cœur est à Kita. Je souhaite rentrer m'installer au Mali.",ch:"Un homme ouvert, pratiquant, avec qui bâtir un projet entre deux pays.",poly:'Non',r:1,wali:'Son oncle paternel'},
+ {id:1,n:'Aminata',s:'F',a:24,v:'Bamako',e:'Bambara',l:'Bambara, Français',pr:0,st:0,job:'Comptable',ed:'Licence en gestion',bio:"Je suis calme, attachée à ma famille et à ma foi. J'aime la cuisine et lire le Coran après Fajr.",ch:"Un homme sérieux, pieux, qui respecte ses parents et veut fonder un foyer.",poly:'Non',r:1},
+ {id:2,n:'Fatoumata',s:'F',a:27,v:'Ségou',e:'Bozo',l:'Bambara, Bozo, Français',pr:1,st:0,job:'Enseignante',ed:'Master en lettres',bio:"Institutrice passionnée, j'aime le fleuve, les enfants et les longues discussions.",ch:"Quelqu'un de patient, honnête, qui prie et qui a un projet de vie clair.",poly:'À discuter',r:1},
+ {id:3,n:'Kadidia',s:'F',a:22,v:'Sikasso',e:'Sénoufo',l:'Sénoufo, Bambara',pr:1,st:0,job:'Étudiante infirmière',ed:'En formation',bio:"Joyeuse et travailleuse. Je veux terminer mes études et servir ma communauté.",ch:"Un homme qui soutiendra mes études et craint Allah.",poly:'Non',r:0},
+ {id:4,n:'Mariam',s:'F',a:31,v:'Kayes',e:'Soninké',l:'Soninké, Français, Anglais',pr:0,st:1,job:'Commerçante',ed:'BAC',bio:"Divorcée, une fille de 5 ans. Je tiens une boutique de tissus. Le sérieux avant tout.",ch:"Un homme mûr, qui accepte ma fille comme la sienne.",poly:'À discuter',r:1},
+ {id:5,n:'Hawa',s:'F',a:26,v:'Mopti',e:'Peul',l:'Fulfuldé, Bambara, Français',pr:0,st:0,job:'Sage-femme',ed:'Diplôme d\'État',bio:"Je travaille au centre de santé. Discrète, j'aime la poésie peule et le thé entre amies.",ch:"Un mari bienveillant, pratiquant, qui prend ses responsabilités.",poly:'Non',r:0},
+ {id:6,n:'Aïssata',s:'F',a:29,v:'Diaspora',e:'Malinké',l:'Malinké, Français',pr:1,st:0,job:'Ingénieure informatique (Paris)',ed:'Master',bio:"Je vis en France mais mon cœur est à Kita. Je souhaite rentrer m'installer au Mali.",ch:"Un homme ouvert, pratiquant, avec qui bâtir un projet entre deux pays.",poly:'Non',r:1},
  {id:11,n:'Moussa',s:'H',a:30,v:'Bamako',e:'Bambara',l:'Bambara, Français',pr:0,st:0,job:'Pharmacien',ed:'Doctorat en pharmacie',bio:"Je prie à la mosquée de mon quartier, j'aime le football et le travail bien fait.",ch:"Une femme pieuse et souriante, avec qui construire un foyer apaisé.",poly:'Non',r:1},
  {id:12,n:'Ibrahim',s:'H',a:34,v:'Gao',e:'Songhaï',l:'Songhaï, Français, Arabe',pr:0,st:0,job:'Professeur d\'arabe',ed:'Licence en études islamiques',bio:"Enseignant à la médersa, je m'intéresse à l'histoire de Gao et des Askia.",ch:"Une épouse qui aime apprendre et qui partage ma foi.",poly:'À discuter',r:1},
  {id:13,n:'Seydou',s:'H',a:28,v:'Sikasso',e:'Minianka',l:'Minianka, Bambara',pr:1,st:0,job:'Agronome',ed:'Ingénieur agronome',bio:"Je développe une ferme de mangues et d'anacarde. Simple et honnête.",ch:"Une femme courageuse qui aime la vie simple.",poly:'Non',r:0},
@@ -178,10 +176,9 @@ function vOnb(){
   app.innerHTML=`<div class="onb">
   <div class="intro">
     <h1>Trouver son époux ou son épouse, dans le respect de la foi</h1>
-    <p>Kanu (« amour » en bambara) met en relation des musulmans et musulmanes du Mali et de la diaspora qui souhaitent se marier. La famille garde sa place, et l'on peut échanger par écrit ou par message vocal.</p>
+    <p>Kanu (« amour » en bambara) met en relation des musulmans et musulmanes du Mali et de la diaspora qui souhaitent se marier. On peut échanger par écrit ou par message vocal.</p>
     <ul class="rules">
       <li><b>Intention de mariage uniquement.</b> Pas de relations passagères.</li>
-      <li><b>Le wali est associé.</b> Pour les sœurs, le tuteur peut être mis en copie des échanges.</li>
       <li><b>Pudeur et respect.</b> Langage correct, pas de photos inappropriées, pas de demande d'argent.</li>
       <li><b>Signalement.</b> Tout comportement contraire à la charte peut être signalé et bloqué.</li>
     </ul>
@@ -201,13 +198,6 @@ function vOnb(){
       <label>Ouverture à la polygamie<select name="poly">${['Non','À discuter','Oui'].map(x=>`<option${m.poly===x?' selected':''}>${x}</option>`).join('')}</select></label>
       <label class="full">Quelques mots sur moi<textarea name="bio" maxlength="400">${esc(m.bio)}</textarea></label>
       <label class="full">Ce que je recherche<textarea name="ch" maxlength="300">${esc(m.ch)}</textarea></label>
-      <div class="full wali" id="wbox"${m.s==='F'?'':' hidden'}>
-        <b>Mon wali (tuteur)</b> — sera mis en copie des échanges si vous le souhaitez.
-        <div class="g" style="margin-top:8px">
-          <label>Nom et lien<input name="wn" placeholder="ex. Mon père, Bakary" value="${esc(m.wn)}"></label>
-          <label>Téléphone<input name="wt" type="tel" placeholder="+223 …" value="${esc(m.wt)}"></label>
-        </div>
-      </div>
       <label class="full">Photo de profil<input type="file" name="ph" accept="image/png,image/jpeg,image/webp"></label>
       <label class="check full"><input type="checkbox" name="ok"${S.me?' checked':''}> J'ai 18 ans ou plus, je suis musulman(e), je cherche le mariage et j'accepte la charte.</label>
     </div>
@@ -215,7 +205,6 @@ function vOnb(){
     <button class="pri" type="submit">${S.me?'Enregistrer':'Commencer'}</button>
   </form></div>`;
   const f=$('#fOnb');
-  f.s.onchange=()=>$('#wbox').hidden=f.s.value!=='F';
   f.onsubmit=async ev=>{
     ev.preventDefault();
     const d=Object.fromEntries(new FormData(f));
@@ -228,7 +217,7 @@ function vOnb(){
     if(file){if(file.size>3e6){$('#err').textContent='Photo trop lourde (3 Mo maximum).';return}
       photo=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file)})}
     const first=!S.me;
-    S.me={id:0,n:d.n.trim(),a,s:d.s,v:VILLES[d.v],e:d.e===''?'':ETHNIES[d.e],l:d.l,pr:+d.pr,st:+d.st,job:d.job,poly:d.poly,bio:d.bio,ch:d.ch,wn:d.wn||'',wt:d.wt||'',photo,wcc:S.me?.wcc??d.s==='F'};
+    S.me={id:0,n:d.n.trim(),a,s:d.s,v:VILLES[d.v],e:d.e===''?'':ETHNIES[d.e],l:d.l,pr:+d.pr,st:+d.st,job:d.job,poly:d.poly,bio:d.bio,ch:d.ch,photo};
     save();toast(first?'Bienvenue sur Kanu':'Profil enregistré');
     location.hash=first?'decouvrir':'profil';route();
   };
@@ -277,7 +266,7 @@ function vDisc(){
   $('#bPass').onclick=()=>{S.passed.push(p.id);save();vDisc()};
   $('#bLike').onclick=()=>{S.liked.push(p.id);
     if(p.r){S.matches[p.id]=[{f:'sys',t:`Vous et ${p.n} avez manifesté un intérêt mutuel. Vous pouvez échanger par écrit ou par message vocal. Restez dans le respect de la charte.`,h:now()}];save();
-      dialog(`<h2>Intérêt mutuel !</h2><p>${esc(p.n)} a aussi manifesté un intérêt pour vous. Vous pouvez échanger${(S.me.s==='F'||p.s==='F')?', le wali peut être mis en copie':''}.</p><div class="acts"><button class="ghost" data-x>Continuer</button><button class="ok" id="goChat">Écrire un message</button></div>`,()=>{$('#goChat').onclick=()=>{$('#dlg').close();S.cur=p.id;save();location.hash='relations'}});
+      dialog(`<h2>Intérêt mutuel !</h2><p>${esc(p.n)} a aussi manifesté un intérêt pour vous. Vous pouvez échanger par écrit ou par message vocal.</p><div class="acts"><button class="ghost" data-x>Continuer</button><button class="ok" id="goChat">Écrire un message</button></div>`,()=>{$('#goChat').onclick=()=>{$('#dlg').close();S.cur=p.id;save();location.hash='relations'}});
     }else{save();toast('Intérêt envoyé. Vous serez averti(e) en cas de réponse.')}
     vDisc();badge()};
   $('#bRep').onclick=()=>report(p.id,vDisc);
@@ -289,7 +278,7 @@ const REPLIES=[
  [/pri[eè]re|coran|mosqu|foi|din/i,"Alhamdulillah, je fais de mon mieux pour garder mes prières à l'heure. Et vous, comment vivez-vous votre foi ?"],
  [/enfant/i,"Inch'Allah, je souhaite avoir des enfants et les éduquer dans la religion et le respect."],
  [/travail|métier|emploi|projet/i,"Je suis satisfait(e) de mon travail, mais j'ai des projets. Quels sont les vôtres pour les années à venir ?"],
- [/wali|tuteur|rencontr/i,"C'est une bonne idée. Nous pouvons organiser une rencontre en présence de la famille, inch'Allah."],
+ [/rencontr/i,"C'est une bonne idée. Nous pouvons organiser une rencontre en présence de la famille, inch'Allah."],
  [/^vocal$/,"Merci pour votre message vocal, ça fait plaisir d'entendre votre voix. Je vous réponds par écrit pour l'instant."],
  [/./,"Wa alaykum salam. Merci pour votre message, je suis contente/content d'échanger avec vous. Parlez-moi un peu de vous ?"]];
 function vRel(){
@@ -297,17 +286,15 @@ function vRel(){
   const waiting=S.liked.filter(id=>!S.matches[id]&&!S.blocked.includes(id)).map(byId);
   if(!ids.length){app.innerHTML=`<div class="panel empty"><h2>Aucune relation pour le moment</h2><p>Quand l'intérêt est réciproque, la discussion s'ouvre ici.</p>${waiting.length?`<p class="sample">En attente de réponse : ${waiting.map(p=>esc(p.n)).join(', ')}</p>`:''}<a class="pri" href="#decouvrir" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;text-decoration:none">Découvrir des profils</a></div>`;return}
   if(!ids.includes(S.cur))S.cur=ids[0];
-  const p=byId(S.cur),ms=S.matches[p.id],woman=S.me.s==='F'?S.me:p.s==='F'?p:null;
-  const wname=S.me.s==='F'?(S.me.wn||'votre wali'):`${p.wali} de ${p.n}`;
+  const p=byId(S.cur),ms=S.matches[p.id];
   app.innerHTML=`<div class="rel">
     <div class="mlist">${ids.map(id=>{const q=byId(id),l=S.matches[id].at(-1);return `<button class="mitem" data-id="${id}" aria-current="${id===p.id}">${av({...q,photo:''})}<span>${esc(q.n)}, ${q.a} ans<small>${l?.au?'Message vocal':esc(l?.t||'')}</small></span></button>`}).join('')}
     ${waiting.length?`<p class="sample">En attente : ${waiting.map(q=>esc(q.n)).join(', ')}</p>`:''}</div>
     <section class="chat">
       <div class="chead">${av(p)}<div class="who"><b>${esc(p.n)}</b>, ${p.a} ans · ${esc(p.v)}<br><small class="sample">${esc(p.job)}</small></div>
         <button class="ghost" id="bProf">Profil</button><button class="link" id="bBlk">Bloquer / signaler</button></div>
-      ${woman?`<div class="wbar"><label class="check"><input type="checkbox" id="wcc"${S.me.wcc?' checked':''}> Wali en copie des échanges (${esc(wname)})</label></div>`:''}
       <div class="msgs" id="msgs" aria-live="polite">${ms.map(m=>`<div class="m ${m.f}">${m.au?`<span class="vl">Message vocal · ${m.d}s</span><audio controls preload="metadata" src="${esc(m.au)}"></audio>`:esc(m.t)}${m.f!=='sys'?`<time>${esc(m.h)}</time>`:''}</div>`).join('')}</div>
-      <div class="quick">${['As-salamu alaykum','Parlez-moi de votre famille','Comment vivez-vous votre foi ?','Quel est votre projet de vie ?','Organiser une rencontre avec le wali'].map(q=>`<button data-q>${q}</button>`).join('')}</div>
+      <div class="quick">${['As-salamu alaykum','Parlez-moi de votre famille','Comment vivez-vous votre foi ?','Quel est votre projet de vie ?','Et si nous nous rencontrions ?'].map(q=>`<button data-q>${q}</button>`).join('')}</div>
       ${rec?`<div class="recbar" role="status"><span class="dot"></span><b id="rt">Vocal · 0s</b><button type="button" class="ghost" id="rCancel">Annuler</button><button type="button" class="ok" id="rStop">Envoyer</button></div>`
       :`<form class="compose" id="fMsg"><input id="txt" maxlength="500" placeholder="Votre message, dans le respect…" aria-label="Message" autocomplete="off">
         <button type="button" class="mic" id="bMic" aria-label="Enregistrer un message vocal" title="Message vocal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
@@ -317,7 +304,6 @@ function vRel(){
   const box=$('#msgs');box.scrollTop=box.scrollHeight;
   app.querySelectorAll('.mitem').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.id;save();vRel()});
   app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('#txt').value=b.textContent;$('#txt').focus()});
-  const w=$('#wcc');if(w)w.onchange=()=>{S.me.wcc=w.checked;ms.push({f:'sys',t:w.checked?'Le wali a été mis en copie de la discussion.':'Le wali n\'est plus en copie.',h:now()});save();vRel()};
   $('#bProf').onclick=()=>dialog(card(p,'<div class="acts"><button class="ghost" data-x>Fermer</button></div>').replace('pcard in','pcard'));
   $('#bBlk').onclick=()=>report(p.id,vRel);
   const reply=(id,t)=>setTimeout(()=>{const r=REPLIES.find(([re])=>re.test(t))[1];S.matches[id]?.push({f:'them',t:r,h:now()});save();if(location.hash==='#relations'&&S.cur===id&&!rec)vRel()},1400);
